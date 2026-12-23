@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-23">
+<meta name="app-version" content="2026-12-23-24">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -175,10 +175,19 @@ main.leader-home-main{overflow:hidden;padding:2px}
 @property --neon-a{syntax:'<angle>';initial-value:0deg;inherits:false}
 .lh-top,.lh-profile,.lh-btn,.lh-strip{position:relative;border-color:#7ee787;box-shadow:0 0 10px rgba(57,255,140,.55),0 0 24px rgba(57,255,140,.30),inset 0 0 14px rgba(57,255,140,.16)}
 .lh-btn.green{border-color:#b6ffc9;box-shadow:0 0 12px rgba(57,255,140,.75),0 0 28px rgba(57,255,140,.40),inset 0 0 16px rgba(255,255,255,.22)}
-.neon-ring{position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;opacity:0;background:conic-gradient(from var(--neon-a),transparent 0deg,transparent 250deg,#39ff8c 300deg,#d6ffe2 330deg,#39ff8c 350deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 6px rgba(57,255,140,.95))}
-.lh-top:hover .neon-ring,.lh-top:focus .neon-ring,.lh-top:active .neon-ring,.lh-profile:hover .neon-ring,.lh-profile:focus .neon-ring,.lh-profile:active .neon-ring,.lh-btn:hover .neon-ring,.lh-btn:focus-visible .neon-ring,.lh-btn:active .neon-ring,.lh-strip:hover .neon-ring,.lh-strip:focus .neon-ring,.lh-strip:active .neon-ring{opacity:1;animation:neon-run 1.15s linear infinite}
+.neon-ring{position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;opacity:0;background:conic-gradient(from var(--neon-a),transparent 0deg,#ff5fd2 45deg,#ffd93d 95deg,#5ff2c8 145deg,#6ee7ff 195deg,#b388ff 245deg,#ff5fd2 300deg,#fff7ae 335deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(255,95,210,.95)) drop-shadow(0 0 10px rgba(95,242,200,.85)) drop-shadow(0 0 16px rgba(255,217,61,.75))}
+.lh-top:hover .neon-ring,.lh-top:focus .neon-ring,.lh-top:active .neon-ring,.lh-profile:hover .neon-ring,.lh-profile:focus .neon-ring,.lh-profile:active .neon-ring,.lh-btn:hover .neon-ring,.lh-btn:focus-visible .neon-ring,.lh-btn:active .neon-ring,.lh-strip:hover .neon-ring,.lh-strip:focus .neon-ring,.lh-strip:active .neon-ring{opacity:1;animation:neon-run .9s linear infinite,bling-sparkle .45s ease-in-out infinite alternate}
 .lh-top:hover,.lh-top:focus,.lh-profile:hover,.lh-profile:focus,.lh-btn:hover,.lh-btn:focus-visible,.lh-btn:active,.lh-strip:hover,.lh-strip:focus{outline:none;border-color:#baffc9;box-shadow:0 0 14px rgba(57,255,140,.90),0 0 36px rgba(57,255,140,.55),inset 0 0 18px rgba(57,255,140,.22)}
 @keyframes neon-run{to{--neon-a:360deg}}
+/* 선택 창 블링블링 네온: 클릭/선택 시 무지개·핑크·민트·금빛 빛이 테두리를 따라 돈다 (아래 5개 아이콘 제외) */
+.bling-host{position:relative}
+.bling-ring{position:absolute;inset:-2px;border-radius:inherit;padding:4px;pointer-events:none;z-index:6;background:conic-gradient(from var(--neon-a),#ff5fd2 0deg,#ffd93d 55deg,#5ff2c8 110deg,#6ee7ff 165deg,#b388ff 220deg,#ff8fb2 275deg,#fff7ae 325deg,#ff5fd2 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 5px rgba(255,95,210,.95)) drop-shadow(0 0 11px rgba(95,242,200,.9)) drop-shadow(0 0 18px rgba(255,217,61,.8));animation:neon-run .9s linear infinite,bling-sparkle .45s ease-in-out infinite alternate}
+@keyframes bling-sparkle{from{opacity:.72}to{opacity:1}}
+@keyframes bling-glow{0%{box-shadow:0 0 0 3px rgba(255,95,210,.95),0 0 18px rgba(255,95,210,.95),0 0 38px rgba(255,217,61,.75)}33%{box-shadow:0 0 0 3px rgba(95,242,200,.95),0 0 18px rgba(95,242,200,.95),0 0 38px rgba(110,231,255,.75)}66%{box-shadow:0 0 0 3px rgba(255,217,61,.98),0 0 18px rgba(255,217,61,.95),0 0 38px rgba(179,136,255,.75)}100%{box-shadow:0 0 0 3px rgba(255,95,210,.95),0 0 18px rgba(255,95,210,.95),0 0 38px rgba(255,217,61,.75)}}
+button:active,button:focus-visible,.person:active,.person:focus-visible,.leader-card:active,.leader-card:focus-visible,.item:active,.lh-top:active,.lh-top:focus,.lh-profile:active,.lh-profile:focus,.lh-strip:active,.lh-strip:focus,.hotspot.leader-hot:active,.hotspot.member-hot:active{outline:none;animation:bling-glow .65s linear infinite}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#ff8fd8;animation:bling-glow .65s linear infinite}
+nav button:active,nav button:focus-visible{animation:none}
+
 
 @media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:none;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:1 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
 
@@ -658,6 +667,22 @@ function drawWorship(){
 }
 function worshipMove(d){var c=conti();worshipIdx=Math.max(0,Math.min(c.items.length-1,worshipIdx+d));drawWorship()}
 function closeWorship(){document.getElementById("worship").classList.remove("open")}
+
+/* 선택한 창에 블링블링 네온 링 표시 (아래 5개 아이콘 제외, 글자는 가리지 않음) */
+(function(){
+  var SEL="button,.person,.leader-card,.item[onclick],.lh-top,.lh-profile,.lh-strip,.hotspot.leader-hot,.hotspot.member-hot";
+  function pick(e){
+    var el=e.target&&e.target.closest?e.target.closest(SEL):null;
+    if(!el||el.closest("nav")||el.classList.contains("nav-hot"))return;
+    document.querySelectorAll(".bling-ring").forEach(function(r){r.remove()});
+    if(getComputedStyle(el).position==="static")el.classList.add("bling-host");
+    var ring=document.createElement("span");ring.className="bling-ring";ring.setAttribute("aria-hidden","true");
+    el.appendChild(ring);
+  }
+  document.addEventListener("pointerdown",pick,true);
+  document.addEventListener("click",pick,true);
+  document.addEventListener("focusin",pick,true);
+})();
 
 ensureLeaders();
 render();
