@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-36">
+<meta name="app-version" content="2026-12-23-37">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -223,6 +223,10 @@ main.form-main{overflow:hidden;padding:2px}
 .form-strip{flex:none;max-height:16dvh;overflow-y:auto;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:7px 12px;font-weight:900;font-size:clamp(23px,3.3dvh,30px);line-height:1.25;word-break:break-all;box-shadow:0 4px 12px rgba(90,120,80,.12)}
 .form-strip .empty{font-size:20px;font-weight:700}
 .form-strip.small{font-size:clamp(21px,3dvh,26px)}
+/* 송폼 편집 위 박스: 직접 타이핑 입력칸, 가운데 정렬·회색 안내 글씨 */
+input.form-strip-input{flex:none;width:100%;max-height:16dvh;margin:0;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:9px 12px;font-weight:900;line-height:1.25;text-align:center;color:#23452c;box-shadow:0 4px 12px rgba(90,120,80,.12)}
+input.form-strip-input::placeholder{color:#9aa39b;font-weight:700;text-align:center;opacity:1}
+input.form-strip-input:disabled{color:#23452c;-webkit-text-fill-color:#23452c;opacity:1}
 .worship-strip{margin:6px auto;max-width:100%;text-align:center}
 .tok{display:inline-block;background:none;border:0;box-shadow:none;padding:0 1px;margin:0;font:inherit;font-weight:900;border-radius:9px;cursor:pointer}
 .tok:active{transform:none;box-shadow:none}
@@ -625,6 +629,7 @@ function isNewForm(form){return (form||[]).some(function(f){return f.part==="~"|
 function needSpace(prev,cur){
   if(!prev||!cur)return false;
   if(prev.part==="~"||cur.part==="~"||cur.part==="물")return false;
+  if(/^[A-D]\d*$/.test(prev.part)&&/^[A-D]\d*$/.test(cur.part)&&prev.part[0]!==cur.part[0])return false;
   return true;
 }
 function formText(form){
@@ -662,6 +667,53 @@ function formStripHtml(form,clickable,small){
   return '<div class="form-strip'+(small?" small":"")+'">'+inner+'</div>';
 }
 function formHtml(s){return formStripHtml((s&&s.form)||[],false,true)}
+/* 옛 「브릿지」 하나만 저장된 송폼은 빈 입력으로 취급해요 */
+function normalizeFormDraft(form){
+  form=Array.isArray(form)?form:[];
+  if(form.length===1&&form[0]&&form[0].part==="브릿지")return [];
+  return form;
+}
+/* 직접 입력한 송폼 글자를 구간 토큰으로 나눠요 (예: int4~A1~A2~B1~int4물~B1 B1 B1~C~D~out~기도) */
+function parseFormText(text){
+  var s=String(text||"").replace(/→/g,"~"), out=[], i=0, m;
+  function push(part){out.push({part:part,repeat:1})}
+  while(i<s.length){
+    var rest=s.slice(i), ch=s[i];
+    if(/\s/.test(ch)||ch===","||ch==="·"){i++;continue}
+    if(ch==="~"){push("~");i++;continue}
+    if((m=rest.match(/^[×xX](\d+)/))){
+      for(var j=out.length-1;j>=0;j--){if(out[j].part!=="~"){out[j].repeat=Math.max(2,Math.min(9,parseInt(m[1],10)||2));break}}
+      i+=m[0].length;continue;
+    }
+    if((m=rest.match(/^int\s*(\d+)(물)?/i))){push("int"+Math.max(2,Math.min(16,parseInt(m[1],10)||4)));if(m[2])push("물");i+=m[0].length;continue}
+    if((m=rest.match(/^out/i))){push("out");i+=m[0].length;continue}
+    if((m=rest.match(/^(기도|물|전주|절|후렴|브릿지|간주|후주)/))){push(m[1]);i+=m[0].length;continue}
+    if((m=rest.match(/^[A-D]\d*/))){push(m[0]);i+=m[0].length;continue}
+    if((m=rest.match(/^[^\s~,·]+/))){push(m[0]);i+=m[0].length;continue}
+    i++;
+  }
+  return out;
+}
+function formInputFontSize(text){
+  var n=String(text||"").length;
+  return n<=16?30:n<=24?25:n<=34?21:18;
+}
+function formInputHtml(){
+  var text=formText(normalizeFormDraft(formDraft||[]));
+  return '<input type="text" id="formTextInput" class="form-strip-input" value="'+esc(text)+'" placeholder="송폼 입력하세요" aria-label="송폼 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="font-size:'+formInputFontSize(text)+'px"'
+    +(canEdit()?' oninput="onFormTextInput(this)" onkeydown="if(event.key===\'Enter\')this.blur()"':' disabled')
+    +'>';
+}
+function onFormTextInput(el){
+  if(!canEdit())return;
+  formDraft=parseFormText(el.value);
+  formSelIdx=formDraft.length?formDraft.length-1:-1;
+  var firstInt=formDraft.find(function(f){return /^int(\d+)$/.test(f.part)});
+  if(firstInt)formIntN=Math.max(2,Math.min(16,parseInt(firstInt.part.slice(3),10)||4));
+  formDirty=true;
+  el.style.fontSize=formInputFontSize(el.value)+"px";
+  /* 다시 그리면 입력칸 포커스와 커서가 끊기므로, 초안만 반영하고 화면은 그대로 둬요 */
+}
 /* 송폼 틀 4개: "~" 토큰이 있는 자리는 ~로, 없는 자리는 띄어쓰기로 표시돼요 (예: B1~B1과 B1 B1 B1, int4물) */
 var FORM_TEMPLATES=[
   {name:"기본 틀",parts:["int4","~","A1","~","A2","~","B1","~","B1","~","out","~","기도"]},
@@ -693,7 +745,7 @@ function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=fal
 function openFormEditor(id){
   var s=song(id);if(!s)return;
   formSongId=id;selSong=id;formContiIdx=-1;formMode="edit";
-  formDraft=JSON.parse(JSON.stringify(s.form||[]));
+  formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(s.form||[])));
   formMarkDraft=JSON.parse(JSON.stringify(s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formMarkSel=-1;formDirty=false;formCustomOpen=false;formCustomText="";markInput=null;formZoom={scale:1,x:0,y:0};
   var firstInt=formDraft.find(function(f){return /^int(\d+)$/.test(f.part)});
@@ -706,7 +758,7 @@ function openContiFormEditor(idx){
   var i=c.items[idx],s=song(i.songId);if(!s)return;
   openFormEditor(s.id);
   formContiIdx=idx;
-  formDraft=JSON.parse(JSON.stringify(itemForm(i,s)||[]));
+  formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(itemForm(i,s)||[])));
   formMarkDraft=JSON.parse(JSON.stringify(i.marks||s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formDirty=false;
   render();
@@ -760,13 +812,13 @@ function vForm(){
       }).join("")+'</div></div>';
   }
   var s=song(formSongId);
-  if(!formDraft)formDraft=JSON.parse(JSON.stringify(s.form||[]));
+  if(!formDraft)formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(s.form||[])));
   var keys=s.versions.map(function(v){return v.key}).join(" · ");
   if(formMode==="templates"&&canEdit())return vFormTemplates(s,keys);
   if(formMode==="buttons"&&canEdit())return vFormButtons(s,keys);
   var ver=s.versions[formVerIdx]||s.versions[0]||{};
   var h='<div class="form-screen">'
-    +formStripHtml(formDraft,true,false)
+    +formInputHtml()
     +'<div class="form-photo" id="formPhoto" onpointerdown="photoDown(event)"><div class="zoom-stage" id="zoomStage" style="transform:translate('+formZoom.x+'px,'+formZoom.y+'px) scale('+formZoom.scale+')">'
     +(ver.img?'<img src="'+ver.img+'" alt="악보" draggable="false">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
     +marksHtml()+'</div>'+markPopHtml()
