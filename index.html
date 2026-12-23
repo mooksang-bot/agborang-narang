@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-34">
+<meta name="app-version" content="2026-12-23-35">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -207,7 +207,7 @@ nav button:active,nav button:focus-visible{animation:none}
 /* 송폼 편집 4화면: 악보함 목록 → 송폼 편집(악보 크게+표시) → 송폼 틀 고르기 → 송폼 버튼, 한 화면 */
 body.form-mode header{display:none}
 main.form-main{overflow:hidden;padding:2px}
-.form-screen{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.form-screen{height:100%;min-height:0;display:flex;flex-direction:column;gap:6px}
 .form-head{flex:none;display:flex;align-items:center;gap:9px;background:rgba(255,253,246,.97);border:2px solid #cfe0ba;border-radius:22px;padding:9px 13px}
 .form-head h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(24px,3.4dvh,30px);line-height:1.2;margin:0;color:#2c5a38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .form-head .sub{font-size:16px;color:#4a6b4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -220,7 +220,7 @@ main.form-main{overflow:hidden;padding:2px}
 .form-song .sub{display:block;font-size:17px;line-height:1.35;color:#4f6b47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .form-song .key{flex:none;background:#f2c14e;color:#5a4300;border-radius:999px;padding:6px 14px;font-weight:900;font-size:20px}
 /* 송폼 띠: 색 나눠 크게 */
-.form-strip{flex:none;max-height:23dvh;overflow-y:auto;background:#fff;border:2px solid #cfe0ba;border-radius:20px;padding:10px 14px;font-weight:900;font-size:clamp(24px,3.6dvh,32px);line-height:1.3;word-break:break-all;box-shadow:0 4px 12px rgba(90,120,80,.12)}
+.form-strip{flex:none;max-height:16dvh;overflow-y:auto;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:7px 12px;font-weight:900;font-size:clamp(23px,3.3dvh,30px);line-height:1.25;word-break:break-all;box-shadow:0 4px 12px rgba(90,120,80,.12)}
 .form-strip .empty{font-size:20px;font-weight:700}
 .form-strip.small{font-size:clamp(21px,3dvh,26px)}
 .worship-strip{margin:6px auto;max-width:100%;text-align:center}
@@ -233,10 +233,6 @@ main.form-main{overflow:hidden;padding:2px}
 /* 악보 사진 + 구간 표시 */
 .form-photo{flex:1 1 0;min-height:0;position:relative;background:#fff;border:2px solid #cfe0ba;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .zoom-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.form-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.zoom-ctl{position:absolute;right:10px;top:10px;z-index:12;display:flex;align-items:center;gap:5px;background:rgba(255,254,248,.94);border:1.5px solid #b9d2a8;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(35,69,44,.22)}
-.zoom-ctl button{width:40px;height:40px;border-radius:50%;border:0;background:#e8f0dc;color:#2c5a38;font-size:24px;font-weight:900;line-height:1;padding:0;box-shadow:none}
-.zoom-ctl button.reset{width:auto;border-radius:999px;padding:0 11px;font-size:15px}
-.zoom-ctl .zoom-num{min-width:48px;text-align:center;font-size:15px;font-weight:900;color:#2c5a38}
 .form-photo .noimg{font-size:21px;color:#4f6b47;text-align:center;padding:20px}
 .form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%;z-index:5}
 .form-ver button{font-size:17px;padding:5px 12px;border-radius:999px;background:rgba(232,240,220,.94);color:#3c6b42;box-shadow:none;border:2px solid #b9d2a8}
@@ -248,9 +244,10 @@ main.form-main{overflow:hidden;padding:2px}
 .score-repeat span{position:absolute;right:-4px;color:#d92d20;font-weight:720;line-height:1}
 .score-mark:active,.score-mark:focus-visible{transform:translate(-50%,-50%);animation:none;box-shadow:none;background:transparent}
 .score-repeat:active,.score-repeat:focus-visible{transform:translateY(-50%);animation:none;box-shadow:none}
-.zoom-ctl button:active,.mark-ctl button:active,.mark-inline button:active{transform:none;animation:none}
+.mark-ctl button:active,.mark-inline button:active{transform:none;animation:none}
 .score-repeat.sel{filter:none}
-.mark-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;pointer-events:none;background:rgba(44,90,56,.88);color:#fff;font-size:16px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.mark-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;pointer-events:none;background:rgba(44,90,56,.88);color:#fff;font-size:16px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;animation:mark-hint-fade 3.2s ease forwards}
+@keyframes mark-hint-fade{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
 .vpointer{position:absolute;z-index:9;width:54px;height:54px;transform:translate(-50%,-50%);pointer-events:none;display:none}
 .vpointer:before,.vpointer:after{content:"";position:absolute;background:#d92d20;box-shadow:0 0 6px rgba(255,255,255,.95)}
 .vpointer:before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%)}
@@ -753,13 +750,6 @@ function markPopHtml(){
     +'<button type="button" aria-label="지우기" class="del" onclick="delMark()">🗑</button>'
     +'<button type="button" aria-label="닫기" onclick="closeMarkSel()">×</button></div>';
 }
-function zoomCtlHtml(){
-  return '<div class="zoom-ctl" onpointerdown="event.stopPropagation()">'
-    +'<button type="button" aria-label="축소" onclick="stepZoom(-1)">−</button>'
-    +'<span class="zoom-num" id="zoomNum">'+Math.round(formZoom.scale*100)+'%</span>'
-    +'<button type="button" aria-label="확대" onclick="stepZoom(1)">+</button>'
-    +'<button type="button" class="reset" onclick="resetZoom()">원래대로</button></div>';
-}
 function vForm(){
   if(!state.songs.length)return '<div class="form-screen"><div class="form-head"><h2>🎼 악보함</h2></div><div class="card"><div class="empty">먼저 악보함에 곡을 올려 주세요 🎼</div><button class="btn-gold" style="width:100%" onclick="go(\'songs\')">🎼 악보 올리기</button></div></div>';
   if(!formSongId||!song(formSongId)){
@@ -776,12 +766,10 @@ function vForm(){
   if(formMode==="buttons"&&canEdit())return vFormButtons(s,keys);
   var ver=s.versions[formVerIdx]||s.versions[0]||{};
   var h='<div class="form-screen">'
-    +'<div class="form-head"><button type="button" class="btn-soft head-btn" onclick="backFormList()">'+(formContiIdx>=0?"콘티로":"악보 목록")+'</button><div style="min-width:0;flex:1"><h2>송폼 편집</h2><div class="sub">'+esc(s.title)+' · '+esc(keys)+' 키'+(formDirty?" · 저장 전이에요":"")+'</div></div>'
-    +(formContiIdx<0?'<button type="button" class="btn-soft head-btn" onclick="goSongInfo()">정보</button>':"")+'</div>'
     +formStripHtml(formDraft,true,false)
     +'<div class="form-photo" id="formPhoto" onpointerdown="photoDown(event)"><div class="zoom-stage" id="zoomStage" style="transform:translate('+formZoom.x+'px,'+formZoom.y+'px) scale('+formZoom.scale+')">'
     +(ver.img?'<img src="'+ver.img+'" alt="악보" draggable="false">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
-    +marksHtml()+'</div>'+markPopHtml()+zoomCtlHtml()
+    +marksHtml()+'</div>'+markPopHtml()
     +(s.versions.length>1?'<div class="form-ver">'+s.versions.map(function(v,idx){return '<button type="button" class="'+(idx===formVerIdx?"on":"")+'" onpointerdown="event.stopPropagation()" onclick="formVerIdx='+idx+';formZoom={scale:1,x:0,y:0};render()">'+esc(v.key)+' 키</button>'}).join("")+'</div>':"")
     +'</div>';
   if(canEdit()){
@@ -968,17 +956,11 @@ function applyZoom(){
   var photo=document.getElementById("formPhoto"),stage=document.getElementById("zoomStage");
   if(photo)clampZoom(photo.getBoundingClientRect());
   if(stage)stage.style.transform="translate("+formZoom.x+"px,"+formZoom.y+"px) scale("+formZoom.scale+")";
-  var n=document.getElementById("zoomNum");if(n)n.textContent=Math.round(formZoom.scale*100)+"%";
 }
 function setZoomAt(rect,cx,cy,next){
   next=Math.max(1,Math.min(6,next));
   var px=(cx-formZoom.x)/formZoom.scale, py=(cy-formZoom.y)/formZoom.scale;
   formZoom.scale=next;formZoom.x=cx-px*next;formZoom.y=cy-py*next;clampZoom(rect);applyZoom();
-}
-function stepZoom(d){
-  var photo=document.getElementById("formPhoto");if(!photo)return;
-  var rect=photo.getBoundingClientRect();
-  setZoomAt(rect,rect.width/2,rect.height/2,formZoom.scale*(d>0?1.35:1/1.35));
 }
 function resetZoom(){formZoom={scale:1,x:0,y:0};applyZoom()}
 function pointerPos(ev,rect){
