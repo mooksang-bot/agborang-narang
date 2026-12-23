@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-22">
+<meta name="app-version" content="2026-12-23-23">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -171,6 +171,15 @@ main.leader-home-main{overflow:hidden;padding:2px}
 .lh-btn.cream .ico{background:linear-gradient(180deg,#f3e5bd,#e4cf9a)}
 .lh-strip{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;background:#e8f0dc;border:2px solid #cfe0ba;border-radius:999px;padding:8px 16px;font-size:clamp(15px,2dvh,18px);line-height:1.3;color:#3c6b42;white-space:nowrap;overflow:hidden}
 .lh-strip .right{margin-left:auto;color:#6b8563;font-size:.88em}
+/* 입장 후 화면 네온: 모든 창 빛나고, 선택 시 빛이 테두리를 따라 돈다 */
+@property --neon-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.lh-top,.lh-profile,.lh-btn,.lh-strip{position:relative;border-color:#7ee787;box-shadow:0 0 10px rgba(57,255,140,.55),0 0 24px rgba(57,255,140,.30),inset 0 0 14px rgba(57,255,140,.16)}
+.lh-btn.green{border-color:#b6ffc9;box-shadow:0 0 12px rgba(57,255,140,.75),0 0 28px rgba(57,255,140,.40),inset 0 0 16px rgba(255,255,255,.22)}
+.neon-ring{position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;opacity:0;background:conic-gradient(from var(--neon-a),transparent 0deg,transparent 250deg,#39ff8c 300deg,#d6ffe2 330deg,#39ff8c 350deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 6px rgba(57,255,140,.95))}
+.lh-top:hover .neon-ring,.lh-top:focus .neon-ring,.lh-top:active .neon-ring,.lh-profile:hover .neon-ring,.lh-profile:focus .neon-ring,.lh-profile:active .neon-ring,.lh-btn:hover .neon-ring,.lh-btn:focus-visible .neon-ring,.lh-btn:active .neon-ring,.lh-strip:hover .neon-ring,.lh-strip:focus .neon-ring,.lh-strip:active .neon-ring{opacity:1;animation:neon-run 1.15s linear infinite}
+.lh-top:hover,.lh-top:focus,.lh-profile:hover,.lh-profile:focus,.lh-btn:hover,.lh-btn:focus-visible,.lh-btn:active,.lh-strip:hover,.lh-strip:focus{outline:none;border-color:#baffc9;box-shadow:0 0 14px rgba(57,255,140,.90),0 0 36px rgba(57,255,140,.55),inset 0 0 18px rgba(57,255,140,.22)}
+@keyframes neon-run{to{--neon-a:360deg}}
+
 @media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:none;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:1 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
 
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
@@ -413,7 +422,7 @@ function hashPw(text){
 function vLeaderPw(){
   var l=leader(selLeader);if(!l){return vLeaders()}
   var isNew=!l.pwHash;
-  return '<div class="card pw-card"><button class="btn-soft pw-back" onclick="go(\'leaders\')">인도자 목록</button>'
+  return '<div class="card pw-card">'
     +(l.img?'<div class="pw-photo-wrap"><div class="pw-photo-inner"><img class="pw-photo" src="'+l.img+'" alt=""></div></div>':'<div style="font-size:64px;line-height:1.2">🎤</div>')
     +'<h2 class="pw-name">'+esc(l.name)+(l.badge?' '+esc(l.badge):'')+'</h2>'
     +'<div class="pw-guide">'+(isNew?"처음 오셨네요. 사용할 비밀번호를 정해 주세요.":"비밀번호를 입력해 주세요.")+'</div>'
@@ -442,17 +451,17 @@ function vLeaderHome(){
   var l=leader(currentLeader);
   var name=l?esc(l.name):"인도자", badge=l&&l.badge?esc(l.badge):"";
   return '<div class="lh-screen">'
-    +'<div class="lh-top"><div class="lh-church"><span class="lh-cross">✝</span><span>세계로 중앙교회<small>SEGYERO CENTRAL CHURCH</small></span></div>'
+    +'<div class="lh-top" tabindex="0"><span class="neon-ring"></span><div class="lh-church"><span class="lh-cross">✝</span><span>세계로 중앙교회<small>SEGYERO CENTRAL CHURCH</small></span></div>'
     +'<div class="lh-title">악보랑 나랑 <span class="note">♪</span></div></div>'
-    +'<div class="lh-profile"><div class="lh-avatar">🎤</div><div class="who"><div class="name">'+name+(badge?' <span class="badge">'+badge+'</span>':'')+'</div><div class="hello">찬양 인도자님, 안녕하세요!</div></div>'
+    +'<div class="lh-profile" tabindex="0"><span class="neon-ring"></span><div class="lh-avatar">🎤</div><div class="who"><div class="name">'+name+(badge?' <span class="badge">'+badge+'</span>':'')+'</div><div class="hello">찬양 인도자님, 안녕하세요!</div></div>'
     +'</div>'
     +'<div class="lh-grid">'
-    +'<button type="button" class="lh-btn" onclick="selSong=null;go(\'songs\')"><span class="ico">🎼</span><span class="t">악보 올리기</span><span class="d">새 악보를 추가해요</span></button>'
-    +'<button type="button" class="lh-btn green" onclick="selSong=null;go(\'songs\')"><span class="ico">✏️</span><span class="t">악보 수정하기</span><span class="d">악보를 확인하고 편집해요</span></button>'
-    +'<button type="button" class="lh-btn" onclick="go(\'form\')"><span class="ico">🧩</span><span class="t">송폼 만들기</span><span class="d">코드와 구조를 잡아요</span></button>'
-    +'<button type="button" class="lh-btn cream" onclick="newConti()"><span class="ico">📋</span><span class="t">콘티 작성</span><span class="d">예배 순서표를 만들어요</span></button>'
+    +'<button type="button" class="lh-btn" onclick="selSong=null;go(\'songs\')"><span class="neon-ring"></span><span class="ico">🎼</span><span class="t">악보 올리기</span><span class="d">새 악보를 추가해요</span></button>'
+    +'<button type="button" class="lh-btn green" onclick="selSong=null;go(\'songs\')"><span class="neon-ring"></span><span class="ico">✏️</span><span class="t">악보 수정하기</span><span class="d">악보를 확인하고 편집해요</span></button>'
+    +'<button type="button" class="lh-btn" onclick="go(\'form\')"><span class="neon-ring"></span><span class="ico">🧩</span><span class="t">송폼 만들기</span><span class="d">코드와 구조를 잡아요</span></button>'
+    +'<button type="button" class="lh-btn cream" onclick="newConti()"><span class="neon-ring"></span><span class="ico">📋</span><span class="t">콘티 작성</span><span class="d">예배 순서표를 만들어요</span></button>'
     +'</div>'
-    +'<div class="lh-strip"><span>♪ 오늘도 은혜로운 예배를 위해 ♡</span></div>'
+    +'<div class="lh-strip" tabindex="0"><span class="neon-ring"></span><span>♪ 오늘도 은혜로운 예배를 위해 ♡</span></div>'
     +'</div>';
 }
 function vSongs(){
