@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-27">
+<meta name="app-version" content="2026-12-23-28">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -369,43 +369,75 @@ function extractKey(text,lines){
   }
   return "";
 }
+function cleanTitleLine(raw){
+  return String(raw||"").replace(/\s+/g," ").trim()
+    .replace(/^[^0-9A-Za-z가-힣]+/,"").replace(/[^0-9A-Za-z가-힣\)\]]+$/,"")
+    .replace(/[\(\[]\s*[A-G][#b]?m?\s*(?:key|키)?\s*[\)\]]/gi,"")
+    .replace(/\bKey\s*(?:of)?\s*[:\-]?\s*[A-G][#b]?m?\b/gi,"").trim();
+}
+function isTitleCandidate(line){
+  if(line.length<2||line.length>60)return false;
+  if(/작사|작곡|편곡|번역|BPM|Tempo|Capo|Verse|Chorus|Pre-?Chorus|Bridge|Intro|Outro|후렴|간주|반복/i.test(line))return false;
+  var kor=(line.match(/[가-힣]/g)||[]).length;
+  var dig=(line.match(/[0-9]/g)||[]).length;
+  return kor>=2&&dig<=kor;
+}
 function extractTitle(lines){
-  var best="",bestScore=-1e9;
-  lines.slice(0,10).forEach(function(ln,idx){
-    var line=ln.text.replace(/\s+/g," ").trim()
-      .replace(/^[^0-9A-Za-z가-힣]+/,"").replace(/[^0-9A-Za-z가-힣\)\]]+$/,"")
-      .replace(/[\(\[]\s*[A-G][#b]?m?\s*(?:key|키)?\s*[\)\]]/gi,"")
-      .replace(/\bKey\s*(?:of)?\s*[:\-]?\s*[A-G][#b]?m?\b/gi,"").trim();
-    if(line.length<2||line.length>60)return;
-    if(/작사|작곡|편곡|번역|BPM|Tempo|Capo|Verse|Chorus|Pre-?Chorus|Bridge|Intro|Outro|후렴|간주|반복/i.test(line))return;
-    var kor=(line.match(/[가-힣]/g)||[]).length;
-    var eng=(line.match(/[A-Za-z]/g)||[]).length;
-    var dig=(line.match(/[0-9]/g)||[]).length;
-    if(kor<2&&eng<4)return;
-    if(dig>kor+eng)return;
-    /* 한글 제목 우선 + 위쪽 줄 우선 + 글자 높이(큰 제목) 우선 */
-    var score=kor*4+Math.min(eng,20)+Math.min(line.length,34)-idx*7-dig*3+(ln.height?Math.min(ln.height,80)*0.9:0)-(ln.y?Math.min(ln.y,600)/25:0);
-    if(score>bestScore){bestScore=score;best=line}
-  });
-  return best;
+  /* 규칙: 악보 가장 위에 쓰인 한글이 제목 — y좌표 가장 위 한글 줄 우선 */
+  var sorted=lines.slice().sort(function(a,b){return (a.y||0)-(b.y||0)});
+  for(var i=0;i<sorted.length;i++){
+    var line=cleanTitleLine(sorted[i].text);
+    if(isTitleCandidate(line))return line;
+  }
+  return "";
+}
+function topCrop(dataUrl,cb){
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var w=img.naturalWidth,h=img.naturalHeight;
+      var cropH=Math.max(80,Math.round(h*0.28));
+      var scale=Math.min(3,Math.max(1,1600/w));
+      var c=document.createElement("canvas");
+      c.width=Math.round(w*scale);c.height=Math.round(cropH*scale);
+      var x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+      x.filter="grayscale(1) contrast(1.35)";
+      x.drawImage(img,0,0,w,cropH,0,0,c.width,c.height);
+      cb(c.toDataURL("image/png"));
+    }catch(e){cb("")}
+  };
+  img.onerror=function(){cb("")};
+  img.src=dataUrl;
+}
+function linesFrom(res){
+  var data=res.data||{},text=data.text||"",lines=[];
+  if(Array.isArray(data.lines)&&data.lines.length){
+    lines=data.lines.map(function(l){
+      var b=l.bbox||{};
+      return {text:String(l.text||"").trim(),height:(b.y1!=null&&b.y0!=null)?(b.y1-b.y0):0,y:b.y0||0};
+    }).filter(function(l){return l.text.length>1});
+  }
+  if(!lines.length){
+    lines=text.split("\n").map(function(x,i){return {text:x.trim(),height:0,y:i*100}})
+      .filter(function(l){return l.text.length>1});
+  }
+  return {text:text,lines:lines};
 }
 function ocrImage(dataUrl,cb){
   function run(){
-    window.Tesseract.recognize(dataUrl,"kor+eng").then(function(res){
-      var data=res.data||{}, text=data.text||"";
-      var lines=[];
-      if(Array.isArray(data.lines)&&data.lines.length){
-        lines=data.lines.map(function(l){
-          var b=l.bbox||{};
-          return {text:String(l.text||"").trim(),height:(b.y1!=null&&b.y0!=null)?(b.y1-b.y0):0,y:b.y0||0};
-        }).filter(function(l){return l.text.length>1});
-      }
-      if(!lines.length){
-        lines=text.split("\n").map(function(x){return {text:x.trim(),height:0,y:0}})
-          .filter(function(l){return l.text.length>1});
-      }
-      cb(extractTitle(lines),extractKey(text,lines));
-    }).catch(function(){cb("","")});
+    topCrop(dataUrl,function(crop){
+      var jobs=[window.Tesseract.recognize(dataUrl,"kor+eng")];
+      if(crop)jobs.push(window.Tesseract.recognize(crop,"kor+eng"));
+      Promise.all(jobs.map(function(j){return j.catch(function(){return null})})).then(function(results){
+        var full=results[0]?linesFrom(results[0]):{text:"",lines:[]};
+        var top=results[1]?linesFrom(results[1]):{text:"",lines:[]};
+        /* 상단 크롭에서 가장 위 한글 줄을 먼저, 없으면 전체에서 가장 위 한글 줄 */
+        var title=extractTitle(top.lines)||extractTitle(full.lines);
+        var key=extractKey(full.text,full.lines)||extractKey(top.text,top.lines);
+        cb(title,key);
+      }).catch(function(){cb("","")});
+    });
   }
   if(window.Tesseract){run();return}
   var s=document.createElement("script");
