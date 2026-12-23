@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-18">
+<meta name="app-version" content="2026-12-23-19">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-18">
-<link rel="icon" href="icon-192.png?v=2026-12-23-18" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-18" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-18">
+<link rel="manifest" href="manifest.json?v=2026-12-23-19">
+<link rel="icon" href="icon-192.png?v=2026-12-23-19" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-19" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-19">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -93,45 +93,41 @@ img.score{width:100%;border-radius:16px;border:3px solid #d7e5c4;background:#fff
 .work-btn{display:block;width:100%;font-size:26px;padding:18px;margin:0 0 12px;text-align:left}
 /* 인도자 입장: 예배별 그룹, 한 화면, 깔끔한 진한 녹색 글자·얇은 테두리 */
 .outline-text{text-shadow:none}
-.leader-screen{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;padding-top:2px}
+/* 인도자 입장 3번 안: 사진 없이 이름 박스, 주일 오전→주일 오후→금요예배→수요예배 */
+.leader-screen{display:flex;flex-direction:column;gap:9px;height:100%;min-height:0;padding-top:2px}
 body.leader-mode header{display:none}
-.leader-head{flex:none;display:grid;grid-template-columns:1fr;grid-template-areas:'title' 'sub';align-items:center;column-gap:6px;text-align:center;background:linear-gradient(180deg,#eef6df,#fffdf4);border:2px solid #b9d2a8;border-radius:130px 130px 24px 24px;padding:12px 12px 9px;box-shadow:0 6px 16px rgba(90,120,80,.16)}
-.leader-head h2{grid-area:title;font-family:'Noto Sans KR',sans-serif;font-weight:900;letter-spacing:-.5px;font-size:clamp(24px,6.6vw,32px);line-height:1.25;margin:0;color:#1e5c2a;white-space:nowrap}
-.leader-head .sub{grid-area:sub;font-size:17px;line-height:1.35;color:#3f5f42;white-space:nowrap;margin-top:3px}
-.leader-head button{grid-area:back;justify-self:start;white-space:nowrap;font-size:16px;padding:6px 10px;border:1.5px solid #b9d2a8;box-shadow:none;background:#fffdf4}
-.leader-toprow{flex:1.12 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.leader-group{position:relative;min-height:0;background:rgba(255,253,246,.97);border:2px solid #b9d2a8;border-radius:24px;padding:9px 5px 10px;box-shadow:0 6px 16px rgba(90,120,80,.16);display:flex;flex-direction:column}
-.leader-group .glabel{flex:none;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:19px;line-height:1.35;white-space:nowrap;color:#1e5c2a;text-align:center;margin-bottom:5px}
-.leader-group .glabel span{display:inline-block;background:rgba(255,255,255,.75);border:1.5px solid rgba(90,130,80,.35);border-radius:999px;padding:1px 14px}
-/* 4번 안: 단장·수요 아치 카드, 금요 흰 카드, 주일 오전 가로 카드, 주일 오후 진녹색 카드 */
-.leader-group.g0,.leader-group.g1{border-radius:110px 110px 24px 24px;padding-top:13px}
-.leader-group.g0{background:linear-gradient(180deg,#e8f3d8,#fffdf4);border-color:#a9c98f}
-.leader-group.g1{background:linear-gradient(180deg,#fdf0dc,#fffdf8);border-color:#e3c493}
-.leader-group.g2{flex:1.12 1 0;background:#fffef9;border-color:#c4d8b2}
-.leader-group.g3{flex:.72 1 0;background:linear-gradient(90deg,#fff8e2,#fffef7);border-color:#e8d49a;flex-direction:row;align-items:center;padding:8px 14px}
-.leader-group.g3 .glabel{text-align:left;flex:none}
-.leader-group.g3 .glabel span{background:none;border:0;padding:0}
-.leader-group.g4{flex:1.12 1 0;background:linear-gradient(180deg,#7ba877,#5d8a5c);border-color:#4f7a4f}
-.leader-group.g4 .glabel{color:#fff;text-align:left;padding-left:10px;margin-bottom:4px}
-.leader-group.g4 .glabel span{background:none;border:0;padding:0;color:#fff}
-.leader-group.g4 .pname{color:#fff}
-.leader-group.g4 .pphoto{border-color:#fff}
-.leader-row{flex:1;min-height:0;display:flex;gap:4px;justify-content:center;align-items:stretch;padding-bottom:2px}
-.person{position:relative;flex:1 1 0;max-width:118px;min-width:0;min-height:0;background:transparent;border:0;padding:0 2px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s ease}
-.person:hover,.person:active{transform:translateY(-2px)}
-.person:hover .pphoto,.person:active .pphoto{box-shadow:0 0 0 3px #cdeabd,0 0 18px rgba(80,200,120,.65)}
-.person .pphoto-wrap{position:relative;width:min(clamp(54px,8dvh,74px),19vw);aspect-ratio:1;flex:none}
-.leader-toprow .person .pphoto-wrap{width:min(clamp(62px,9dvh,84px),22vw)}
-.leader-group.g3 .person{flex-direction:row;max-width:none;gap:14px;justify-content:center}
-.leader-group.g3 .person .pphoto-wrap{width:min(clamp(60px,8.4dvh,78px),20vw)}
-.leader-group.g3 .person .pname{font-size:clamp(22px,6vw,27px);margin-top:0;width:auto}
-.person .pphoto{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3.5px solid #a9c98f;background:#fff;box-shadow:0 4px 10px rgba(60,90,55,.25);transition:box-shadow .18s ease}
-.person img{position:absolute;left:50%;top:50%;width:118%;height:118%;max-width:none;transform:translate(-50%,-50%);object-fit:cover;display:block}
-.person .pname{flex:none;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(17px,4.8vw,21px);line-height:1.3;color:#1e5c2a;white-space:nowrap;margin-top:5px;padding-bottom:1px;display:flex;align-items:center;justify-content:center;gap:4px;width:100%}
-.person .pbadge{flex:none;background:none;color:inherit;border:0;border-radius:0;box-shadow:none;padding:0;font:inherit;line-height:inherit}
+.leader-head{flex:none;text-align:center;background:linear-gradient(135deg,#f4f7e8,#fffdf4 60%,#e6efdb);border:2px solid #b9d2a8;border-radius:26px;padding:10px 12px 8px;box-shadow:0 6px 16px rgba(90,120,80,.16)}
+.leader-head h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;letter-spacing:-.5px;font-size:clamp(25px,6.8vw,33px);line-height:1.25;margin:0;color:#2c5a38;white-space:nowrap}
+.leader-head h2 .music{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#7ba877;color:#fff;font-size:23px;vertical-align:-6px;margin-right:8px}
+.leader-head .sub{font-size:17px;line-height:1.35;color:#4a6b4e;white-space:nowrap;margin-top:2px}
+.leader-group{flex:1 1 0;position:relative;min-height:0;display:grid;grid-template-columns:23% 1fr;border:2px solid #b9d2a8;border-radius:28px;overflow:hidden;box-shadow:0 6px 16px rgba(90,120,80,.16)}
+.leader-group .glabel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-align:center;padding:6px 2px}
+.leader-group .gicon{font-size:24px;line-height:1.1}
+.leader-group .gname{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(18px,5vw,23px);letter-spacing:-1px;line-height:1.25;white-space:nowrap}
+.leader-group .gen{font-size:11px;font-weight:700;letter-spacing:.5px;line-height:1.2;white-space:nowrap;opacity:.92}
+.leader-group.g0{background:linear-gradient(90deg,#dfe9d2,#f4f7e8);border-color:#7ba877}
+.leader-group.g0 .glabel{background:linear-gradient(180deg,#4d7d55,#3c6847)}
+.leader-group.g1{flex:1.08 1 0;background:linear-gradient(90deg,#e8ecd9,#f7f8ec);border-color:#a9b183}
+.leader-group.g1 .glabel{background:linear-gradient(180deg,#8a9a63,#758653)}
+.leader-group.g2{flex:1.08 1 0;background:linear-gradient(90deg,#f6e3d3,#fdf3e9);border-color:#d8a37e}
+.leader-group.g2 .glabel{background:linear-gradient(180deg,#c9835a,#b56f47)}
+.leader-group.g3{background:linear-gradient(90deg,#dbe7ee,#f2f7fa);border-color:#8fb0c4}
+.leader-group.g3 .glabel{background:linear-gradient(180deg,#6489a3,#527891)}
+.leader-row{min-height:0;display:flex;gap:7px;align-items:center;padding:10px}
+.leader-group.g1 .leader-row,.leader-group.g2 .leader-row{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.leader-group.g1 .person,.leader-group.g2 .person{max-height:76px}
+.person{flex:1 1 0;min-width:0;height:100%;max-height:92px;background:#fffef8;border:2px solid #a9c98f;border-radius:24px;padding:6px 2px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(60,90,55,.16);transition:transform .15s ease,box-shadow .15s ease}
+.person:hover,.person:active{transform:translateY(-2px);box-shadow:0 0 0 3px #cdeabd,0 0 18px rgba(80,200,120,.55)}
+.leader-group.g1 .person{border-color:#b3bd93}
+.leader-group.g2 .person{border-color:#dfb08c}
+.leader-group.g3 .person{border-color:#a8c2d4}
+.person .pname{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(16px,4.7vw,20px);line-height:1.3;color:#23452c;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px}
+.person .pbadge{background:none;color:inherit;border:0;border-radius:0;box-shadow:none;padding:0;font:inherit;line-height:inherit}
+.leader-group.single .person{border-radius:999px;max-height:84px}
+.leader-group.single .person .pname{font-size:clamp(26px,7vw,32px)}
 .pw-photo-wrap{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #a9c98f;background:#fff}
 .pw-photo{position:absolute;left:50%;top:50%;width:118%;height:118%;max-width:none;transform:translate(-50%,-50%);object-fit:cover;display:block}
-@media (max-height:720px){.person .pphoto-wrap{width:min(50px,19vw)}.leader-toprow .person .pphoto-wrap{width:min(58px,21vw)}.leader-group.g3 .person .pphoto-wrap{width:min(54px,18vw)}.person .pname{font-size:16px;margin-top:2px;gap:3px}.leader-head h2{font-size:24px}.leader-head .sub{font-size:16px}.leader-head button{font-size:15px;padding:5px 8px}.leader-head{padding:9px 10px 7px}.leader-group .glabel{font-size:17px}.leader-screen{gap:8px;padding-top:2px}.leader-group.g0,.leader-group.g1{padding-top:9px}.leader-group{padding-bottom:7px}.leader-group .glabel{margin-bottom:3px}}
+@media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
 </style>
 </head>
 <body>
@@ -182,21 +178,20 @@ var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
 function leader(id){return (state.leaders||[]).find(function(l){return l.id===id})}
 var LEADER_PEOPLE=[
- {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-18"},
- {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-18"},
- {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-18"},
- {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-18"},
- {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-18"},
- {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-18"},
- {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-18"},
- {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-18"}
+ {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-19"},
+ {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-19"},
+ {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-19"},
+ {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-19"},
+ {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-19"},
+ {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-19"},
+ {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-19"},
+ {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-19"}
 ];
 var LEADER_GROUPS=[
- {label:"단장",ids:["kim-byeonggu"]},
- {label:"수요예배",ids:["han-gyeonga"]},
- {label:"금요예배",ids:["song-sugyeong","sin-sangmi","bak-inchan","kim-byeonggu"]},
- {label:"주일 오전",ids:["kim-byeonggu"]},
- {label:"주일 오후",ids:["kim-jinho","choe-eundeok","han-gyeonga","kim-seungmi"]}
+ {label:"주일 오전",en:"SUNDAY AM",icon:"☀",ids:["kim-byeonggu"]},
+ {label:"주일 오후",en:"SUNDAY PM",icon:"☾",ids:["kim-jinho","choe-eundeok","han-gyeonga","kim-seungmi"]},
+ {label:"금요예배",en:"FRIDAY",icon:"🔥",ids:["song-sugyeong","sin-sangmi","bak-inchan","kim-byeonggu"]},
+ {label:"수요예배",en:"WEDNESDAY",icon:"📖",ids:["han-gyeonga"]}
 ];
 /* 확정 인도자 8명을 항상 같은 id로 둡니다. 같은 사람은 예배가 달라도 같은 비밀번호를 씁니다.
    기존에 저장된 같은 이름 인도자의 비밀번호 해시가 있으면 그대로 이어받습니다. */
@@ -288,7 +283,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-18" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-19" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -315,9 +310,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-18" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-19" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-18" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-19" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -339,17 +334,15 @@ function vMember(){
 function vLeaders(){
   ensureLeaders();
   function groupHtml(g,i){
-    var label=(i===3?'☀ ':'')+(i===4?'☾ ':'')+g.label;
-    return '<div class="leader-group g'+i+'"><div class="glabel"><span>'+label+'</span></div><div class="leader-row">'
+    return '<div class="leader-group g'+i+(g.ids.length===1?' single':'')+'"><div class="glabel"><div class="gicon">'+g.icon+'</div><div class="gname">'+g.label+'</div><div class="gen">'+g.en+'</div></div><div class="leader-row">'
       +g.ids.map(function(id){
         var p=LEADER_PEOPLE.find(function(x){return x.id===id});
-        return '<div class="person" onclick="selLeader=\''+p.id+'\';go(\'leaderPw\')"><div class="pphoto-wrap"><div class="pphoto"><img src="'+p.img+'" alt=""></div></div><div class="pname"><span>'+p.name+'</span><span class="pbadge">'+p.badge+'</span></div></div>';
+        return '<button type="button" class="person" onclick="selLeader=\''+p.id+'\';go(\'leaderPw\')"><span class="pname"><span>'+p.name+'</span><span class="pbadge">'+p.badge+'</span></span></button>';
       }).join("")
       +'</div></div>';
   }
-  var h='<div class="leader-screen"><div class="leader-head"><h2>찬양 인도자 입장</h2><div class="sub">본인 캐릭터를 눌러 주세요.</div></div>';
-  h+='<div class="leader-toprow">'+groupHtml(LEADER_GROUPS[0],0)+groupHtml(LEADER_GROUPS[1],1)+'</div>';
-  h+=groupHtml(LEADER_GROUPS[2],2)+groupHtml(LEADER_GROUPS[3],3)+groupHtml(LEADER_GROUPS[4],4);
+  var h='<div class="leader-screen"><div class="leader-head"><h2><span class="music">♪</span>찬양 인도자 입장</h2><div class="sub">본인 이름을 눌러 주세요.</div></div>';
+  h+=LEADER_GROUPS.map(groupHtml).join("");
   return h+'</div>';
 }
 function pickLeaderPhoto(input){
