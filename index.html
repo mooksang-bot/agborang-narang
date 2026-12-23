@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-37">
+<meta name="app-version" content="2026-12-23-38">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -236,6 +236,9 @@ input.form-strip-input:disabled{color:#23452c;-webkit-text-fill-color:#23452c;op
 .c-out{color:#d92d20}.c-mul{color:#14532d}.c-tilde{color:#666}.c-cue{color:#c2255c}.c-old{color:#2c5a38}
 /* 악보 사진 + 구간 표시 */
 .form-photo{flex:1 1 0;min-height:0;position:relative;background:#fff;border:2px solid #cfe0ba;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.form-photo{container-type:inline-size}
+/* 악보 제목 아래 송폼: 박스·테두리·배경 없이 글자만, 터치 통과 */
+.score-form{position:absolute;left:2%;top:7.4%;width:96%;transform:translateY(-50%);z-index:3;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font-weight:900;line-height:1.15;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.85)}
 .zoom-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.form-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .form-photo .noimg{font-size:21px;color:#4f6b47;text-align:center;padding:20px}
 .form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%;z-index:5}
@@ -704,6 +707,52 @@ function formInputHtml(){
     +(canEdit()?' oninput="onFormTextInput(this)" onkeydown="if(event.key===\'Enter\')this.blur()"':' disabled')
     +'>';
 }
+/* 악보 위 송폼 글자: 입력한 원문 그대로 구간별 색으로 나눠요 */
+function scoreFormColored(text){
+  var s=String(text||""), out="", re=/(int\d*|out|기도|물|[A-D]\d*|~)/gi, last=0, m;
+  function cls(t){
+    var l=t.toLowerCase();
+    if(/^int\d*$/.test(l))return "c-int";
+    if(/^a\d*$/.test(l))return "c-a";
+    if(/^b\d*$/.test(l))return "c-b";
+    if(/^c\d*$/.test(l))return "c-c";
+    if(/^d\d*$/.test(l))return "c-d";
+    if(l==="out"||t==="기도")return "c-out";
+    if(t==="물")return "c-mul";
+    if(t==="~")return "c-tilde";
+    return "c-cue";
+  }
+  while((m=re.exec(s))){
+    if(m.index>last)out+='<span class="c-tilde">'+esc(s.slice(last,m.index))+'</span>';
+    out+='<span class="'+cls(m[0])+'">'+esc(m[0])+'</span>';
+    last=m.index+m[0].length;
+  }
+  if(last<s.length)out+='<span class="c-tilde">'+esc(s.slice(last))+'</span>';
+  return out;
+}
+function scoreFormFontCqw(text){
+  var units=0;
+  String(text||"").split("").forEach(function(ch){
+    if(ch===" ")units+=.32;
+    else if(/[가-힣]/.test(ch))units+=1;
+    else if(/[A-Z0-9]/.test(ch))units+=.64;
+    else if(/[a-z]/.test(ch))units+=.56;
+    else units+=.38;
+  });
+  if(!units)return 8.5;
+  return Math.max(3.2,Math.min(8.5,96/units));
+}
+function scoreFormHtml(){
+  var text=formText(normalizeFormDraft(formDraft||[]));
+  if(!text)return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:8.5cqw"></div>';
+  return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw">'+scoreFormColored(text)+'</div>';
+}
+function updateScoreFormOverlay(text){
+  var el=document.getElementById("scoreForm");
+  if(!el)return;
+  el.innerHTML=scoreFormColored(text);
+  el.style.fontSize=scoreFormFontCqw(text).toFixed(2)+"cqw";
+}
 function onFormTextInput(el){
   if(!canEdit())return;
   formDraft=parseFormText(el.value);
@@ -712,6 +761,7 @@ function onFormTextInput(el){
   if(firstInt)formIntN=Math.max(2,Math.min(16,parseInt(firstInt.part.slice(3),10)||4));
   formDirty=true;
   el.style.fontSize=formInputFontSize(el.value)+"px";
+  updateScoreFormOverlay(el.value);
   /* 다시 그리면 입력칸 포커스와 커서가 끊기므로, 초안만 반영하고 화면은 그대로 둬요 */
 }
 /* 송폼 틀 4개: "~" 토큰이 있는 자리는 ~로, 없는 자리는 띄어쓰기로 표시돼요 (예: B1~B1과 B1 B1 B1, int4물) */
@@ -821,7 +871,7 @@ function vForm(){
     +formInputHtml()
     +'<div class="form-photo" id="formPhoto" onpointerdown="photoDown(event)"><div class="zoom-stage" id="zoomStage" style="transform:translate('+formZoom.x+'px,'+formZoom.y+'px) scale('+formZoom.scale+')">'
     +(ver.img?'<img src="'+ver.img+'" alt="악보" draggable="false">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
-    +marksHtml()+'</div>'+markPopHtml()
+    +scoreFormHtml()+marksHtml()+'</div>'+markPopHtml()
     +(s.versions.length>1?'<div class="form-ver">'+s.versions.map(function(v,idx){return '<button type="button" class="'+(idx===formVerIdx?"on":"")+'" onpointerdown="event.stopPropagation()" onclick="formVerIdx='+idx+';formZoom={scale:1,x:0,y:0};render()">'+esc(v.key)+' 키</button>'}).join("")+'</div>':"")
     +'</div>';
   if(canEdit()){
