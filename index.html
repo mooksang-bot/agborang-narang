@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-7">
+<meta name="app-version" content="2026-12-23-8">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-7">
-<link rel="icon" href="icon-192.png?v=2026-12-23-7" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-7" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-7">
+<link rel="manifest" href="manifest.json?v=2026-12-23-8">
+<link rel="icon" href="icon-192.png?v=2026-12-23-8" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-8" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-8">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -214,10 +214,11 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><img src="'+n[1]+'?v=2026-12-23-7" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-8" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
+function goHome(){selSong=null;selConti=null;selLeader=null;var w=document.getElementById("worship");if(w){w.classList.remove("open");w.innerHTML=""}go("home")}
 function keyOptions(sel){return KEYS.map(function(k){return '<option '+(k===sel?"selected":"")+'>'+k+'</option>'}).join("")}
 function recentUse(songId){
   var dates=state.contis.filter(function(c){return c.items.some(function(i){return i.songId===songId})}).map(function(c){return c.date}).sort();
@@ -240,9 +241,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="go(\''+n[0]+'\')"><img src="'+n[1]+'?v=2026-12-23-7" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-8" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-7" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-8" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -262,7 +263,7 @@ function vMember(){
   return h;
 }
 function vLeaders(){
-  var h='<div class="card"><button class="btn-soft" onclick="go(\'home\')">← 첫 화면</button><h2 style="margin-top:10px">🎤 찬양 인도자</h2><div class="big">본인 사진과 이름을 눌러 주세요.</div></div>';
+  var h='<div class="card"><button class="btn-soft" onclick="goHome()">← 첫 화면</button><h2 style="margin-top:10px">🎤 찬양 인도자</h2><div class="big">본인 사진과 이름을 눌러 주세요.</div></div>';
   if(state.leaders.length){
     h+='<div class="leader-grid">'+state.leaders.map(function(l){
       return '<div class="leader-card" onclick="selLeader=\''+l.id+'\';go(\'leaderPw\')">'
@@ -331,7 +332,7 @@ function vLeaderHome(){
     +'<button class="work-btn btn-soft" onclick="selSong=null;go(\'songs\')">✏️ 악보 수정하기</button>'
     +'<button class="work-btn btn-gold" onclick="go(\'form\')">🧩 송폼 만들기</button>'
     +'<button class="work-btn btn-purple" onclick="newConti()">📋 콘티 작성</button>'
-    +'<button class="work-btn btn-soft" onclick="role=\'member\';currentLeader=null;go(\'home\')">← 첫 화면으로</button>';
+    +'<button class="work-btn btn-soft" onclick="role=\'member\';currentLeader=null;goHome()">← 첫 화면으로</button>';
 }
 function vSongs(){
   var h=canEdit()?'<div class="card"><h2>🎼 새 악보 올리기</h2>'
