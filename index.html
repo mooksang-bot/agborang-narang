@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-38">
+<meta name="app-version" content="2026-12-23-39">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -224,7 +224,13 @@ main.form-main{overflow:hidden;padding:2px}
 .form-strip .empty{font-size:20px;font-weight:700}
 .form-strip.small{font-size:clamp(21px,3dvh,26px)}
 /* 송폼 편집 위 박스: 직접 타이핑 입력칸, 가운데 정렬·회색 안내 글씨 */
-input.form-strip-input{flex:none;width:100%;max-height:16dvh;margin:0;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:9px 12px;font-weight:900;line-height:1.25;text-align:center;color:#23452c;box-shadow:0 4px 12px rgba(90,120,80,.12)}
+.form-strip-wrap{flex:none;position:relative}
+input.form-strip-input{width:100%;max-height:16dvh;margin:0;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:9px 96px;font-weight:900;line-height:1.25;text-align:center;color:#23452c;box-shadow:0 4px 12px rgba(90,120,80,.12)}
+.form-strip-wrap.no-ctl input.form-strip-input{padding:9px 12px}
+.form-font-ctl{position:absolute;right:7px;top:50%;transform:translateY(-50%);display:flex;gap:5px;z-index:2}
+.form-font-ctl button{width:40px;height:40px;border-radius:50%;border:2px solid #b9d2a8;background:#e8f0dc;color:#2c5a38;font-size:24px;font-weight:900;line-height:1;padding:0;box-shadow:none}
+.form-font-ctl button:active{transform:none}
+.form-font-ctl button:disabled{opacity:.35}
 input.form-strip-input::placeholder{color:#9aa39b;font-weight:700;text-align:center;opacity:1}
 input.form-strip-input:disabled{color:#23452c;-webkit-text-fill-color:#23452c;opacity:1}
 .worship-strip{margin:6px auto;max-width:100%;text-align:center}
@@ -359,7 +365,7 @@ var state={songs:[],contis:[],leaders:[]};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.songs))state=p;}}catch(e){}
 var view="home", selSong=null, selConti=null, worshipIdx=0, pendingImg="";
 var formSongId=null, formDraft=null, formSelIdx=-1, formVerIdx=0, formDirty=false;
-var formMode="list", formIntN=4, formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1, markInput=null;
+var formMode="list", formIntN=4, formFontScaleDraft=100, formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1, markInput=null;
 var formZoom={scale:1,x:0,y:0};
 var draftTitle="", draftKey="G", draftVerKey="G";
 if(!Array.isArray(state.leaders))state.leaders=[];
@@ -604,7 +610,7 @@ function addSong(){
   var title=document.getElementById("newTitle").value.trim();
   if(!title){toast("곡 제목을 입력해 주세요");return}
   var key=document.getElementById("newKey").value;
-  state.songs.unshift({id:uid(),title:title,versions:[{id:uid(),key:key,img:pendingImg}],form:[],marks:[]});
+  state.songs.unshift({id:uid(),title:title,versions:[{id:uid(),key:key,img:pendingImg}],form:[],marks:[],formFontScale:100});
   pendingImg="";draftTitle="";draftKey="G";save();render();toast("💾 악보를 저장했어요");
 }
 function vSongDetail(){
@@ -643,6 +649,9 @@ function formText(form){
   return out;
 }
 function itemForm(i,s){return (i&&Array.isArray(i.form))?i.form:((s&&s.form)||[])}
+/* 송폼 전체 글씨 크기: 60%~200%, 10% 단계, 기본 100%(현재 자동 크기) */
+function clampFormFontScale(v){var n=Math.round((parseInt(v,10)||100)/10)*10;return Math.max(60,Math.min(200,n))}
+function itemFormFontScale(i,s){return clampFormFontScale(i&&i.formFontScale!=null?i.formFontScale:(s&&s.formFontScale))}
 function tokenClass(t){
   if(/^int\d+$/.test(t))return "c-int";
   if(/^A\d*$/.test(t))return "c-a";
@@ -699,13 +708,34 @@ function parseFormText(text){
 }
 function formInputFontSize(text){
   var n=String(text||"").length;
-  return n<=16?30:n<=24?25:n<=34?21:18;
+  var base=n<=16?30:n<=24?25:n<=34?21:18;
+  return Math.round(base*clampFormFontScale(formFontScaleDraft)/100);
 }
 function formInputHtml(){
   var text=formText(normalizeFormDraft(formDraft||[]));
-  return '<input type="text" id="formTextInput" class="form-strip-input" value="'+esc(text)+'" placeholder="송폼 입력하세요" aria-label="송폼 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="font-size:'+formInputFontSize(text)+'px"'
+  var scale=clampFormFontScale(formFontScaleDraft);
+  var h='<div class="form-strip-wrap'+(canEdit()?"":" no-ctl")+'"><input type="text" id="formTextInput" class="form-strip-input" value="'+esc(text)+'" placeholder="송폼 입력하세요" aria-label="송폼 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="font-size:'+formInputFontSize(text)+'px"'
     +(canEdit()?' oninput="onFormTextInput(this)" onkeydown="if(event.key===\'Enter\')this.blur()"':' disabled')
     +'>';
+  if(canEdit()){
+    h+='<div class="form-font-ctl">'
+      +'<button type="button" id="formFontMinus" aria-label="송폼 글씨 작게" title="송폼 글씨 작게 ('+scale+'%)" onclick="stepFormFontScale(-10)"'+(scale<=60?" disabled":"")+'>−</button>'
+      +'<button type="button" id="formFontPlus" aria-label="송폼 글씨 크게" title="송폼 글씨 크게 ('+scale+'%)" onclick="stepFormFontScale(10)"'+(scale>=200?" disabled":"")+'>＋</button>'
+      +'</div>';
+  }
+  return h+'</div>';
+}
+function stepFormFontScale(d){
+  if(!canEdit())return;
+  var next=clampFormFontScale(clampFormFontScale(formFontScaleDraft)+d);
+  if(next===clampFormFontScale(formFontScaleDraft))return;
+  formFontScaleDraft=next;formDirty=true;
+  var el=document.getElementById("formTextInput");
+  if(el)el.style.fontSize=formInputFontSize(el.value)+"px";
+  updateScoreFormOverlay(el?el.value:formText(normalizeFormDraft(formDraft||[])));
+  var minus=document.getElementById("formFontMinus"),plus=document.getElementById("formFontPlus");
+  if(minus){minus.disabled=next<=60;minus.title="송폼 글씨 작게 ("+next+"%)"}
+  if(plus){plus.disabled=next>=200;plus.title="송폼 글씨 크게 ("+next+"%)"}
 }
 /* 악보 위 송폼 글자: 입력한 원문 그대로 구간별 색으로 나눠요 */
 function scoreFormColored(text){
@@ -739,12 +769,14 @@ function scoreFormFontCqw(text){
     else if(/[a-z]/.test(ch))units+=.56;
     else units+=.38;
   });
-  if(!units)return 8.5;
-  return Math.max(3.2,Math.min(8.5,96/units));
+  var fit=units?96/units:8.5;
+  if(!units)return 8.5*clampFormFontScale(formFontScaleDraft)/100;
+  /* 크게 해도 한 줄이 악보 너비를 넘지 않게 fit에서 제한해요 */
+  return Math.max(1.9,Math.min(fit,Math.max(3.2,Math.min(8.5,fit))*clampFormFontScale(formFontScaleDraft)/100));
 }
 function scoreFormHtml(){
   var text=formText(normalizeFormDraft(formDraft||[]));
-  if(!text)return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:8.5cqw"></div>';
+  if(!text)return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw"></div>';
   return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw">'+scoreFormColored(text)+'</div>';
 }
 function updateScoreFormOverlay(text){
@@ -791,11 +823,12 @@ function addVersion(){
   s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
 }
 function delVersion(vid){var s=song(selSong);s.versions=s.versions.filter(function(v){return v.id!==vid});save();render()}
-function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;markInput=null;formZoom={scale:1,x:0,y:0};go("form")}
+function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;markInput=null;formFontScaleDraft=100;formZoom={scale:1,x:0,y:0};go("form")}
 function openFormEditor(id){
   var s=song(id);if(!s)return;
   formSongId=id;selSong=id;formContiIdx=-1;formMode="edit";
   formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(s.form||[])));
+  formFontScaleDraft=clampFormFontScale(s.formFontScale);
   formMarkDraft=JSON.parse(JSON.stringify(s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formMarkSel=-1;formDirty=false;formCustomOpen=false;formCustomText="";markInput=null;formZoom={scale:1,x:0,y:0};
   var firstInt=formDraft.find(function(f){return /^int(\d+)$/.test(f.part)});
@@ -809,6 +842,7 @@ function openContiFormEditor(idx){
   openFormEditor(s.id);
   formContiIdx=idx;
   formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(itemForm(i,s)||[])));
+  formFontScaleDraft=itemFormFontScale(i,s);
   formMarkDraft=JSON.parse(JSON.stringify(i.marks||s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formDirty=false;
   render();
@@ -1220,12 +1254,14 @@ function saveForm(){
   if(formContiIdx>=0){
     var c=conti();if(!c||!c.items[formContiIdx])return;
     c.items[formContiIdx].form=JSON.parse(JSON.stringify(formDraft||[]));
+    c.items[formContiIdx].formFontScale=clampFormFontScale(formFontScaleDraft);
     c.items[formContiIdx].marks=JSON.parse(JSON.stringify(formMarkDraft||[]));
     formDirty=false;save();render();toast("💾 콘티 송폼을 저장했어요 · 원래 악보는 그대로예요");
     return;
   }
   var s=song(formSongId);if(!s)return;
   s.form=JSON.parse(JSON.stringify(formDraft||[]));
+  s.formFontScale=clampFormFontScale(formFontScaleDraft);
   s.marks=JSON.parse(JSON.stringify(formMarkDraft||[]));
   formDirty=false;save();render();toast("💾 송폼을 저장했어요");
 }
@@ -1282,7 +1318,7 @@ function contiSongPreview(){
 function addItem(){
   var c=conti(),sid=document.getElementById("addSongSel").value,key=document.getElementById("addKeySel").value;
   var s=song(sid);
-  c.items.push({songId:sid,key:key,form:JSON.parse(JSON.stringify((s&&s.form)||[])),marks:JSON.parse(JSON.stringify((s&&s.marks)||[]))});save();render();toast("곡을 넣었어요");
+  c.items.push({songId:sid,key:key,form:JSON.parse(JSON.stringify((s&&s.form)||[])),formFontScale:clampFormFontScale(s&&s.formFontScale),marks:JSON.parse(JSON.stringify((s&&s.marks)||[]))});save();render();toast("곡을 넣었어요");
 }
 function delItem(idx){conti().items.splice(idx,1);save();render()}
 function moveItem(idx,d){var a=conti().items,j=idx+d;if(j<0||j>=a.length)return;var t=a[idx];a[idx]=a[j];a[j]=t;save();render()}
