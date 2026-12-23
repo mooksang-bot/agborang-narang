@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-21">
+<meta name="app-version" content="2026-12-23-22">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-21">
-<link rel="icon" href="icon-192.png?v=2026-12-23-21" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-21" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-21">
+<link rel="manifest" href="manifest.json?v=2026-12-23-22">
+<link rel="icon" href="icon-192.png?v=2026-12-23-22" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-22" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-22">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -144,34 +144,34 @@ main.pw-main{overflow:hidden;padding:2px}
 body.leader-home-mode header{display:none}
 main.leader-home-main{overflow:hidden;padding:2px}
 .lh-screen{height:100%;min-height:0;display:flex;flex-direction:column;gap:9px}
-.lh-top{flex:1.05 1 0;min-height:0;position:relative;overflow:hidden;border-radius:26px;padding:12px 16px 8px;background:radial-gradient(circle at 88% 78%,rgba(143,191,127,.55) 0 18%,rgba(143,191,127,.22) 19% 30%,transparent 31%),linear-gradient(135deg,#fbf8ec,#eef3df 62%,#e2ecd2);border:2px solid #cfe0ba}
+.lh-top{flex:none;position:relative;overflow:hidden;border-radius:26px;padding:10px 16px 10px;background:radial-gradient(circle at 88% 78%,rgba(143,191,127,.55) 0 18%,rgba(143,191,127,.22) 19% 30%,transparent 31%),linear-gradient(135deg,#fbf8ec,#eef3df 62%,#e2ecd2);border:2px solid #cfe0ba}
 .lh-top:before{content:"♪  ♫  ♪";position:absolute;right:18px;top:34px;font-size:30px;letter-spacing:14px;color:rgba(111,154,114,.38);transform:rotate(-8deg)}
-.lh-top:after{content:"📖";position:absolute;right:8px;bottom:2px;font-size:clamp(58px,11dvh,96px);line-height:1;filter:drop-shadow(0 8px 10px rgba(90,120,80,.25))}
+.lh-top:after{content:"📖";position:absolute;right:10px;bottom:6px;font-size:clamp(44px,7dvh,64px);line-height:1;filter:drop-shadow(0 8px 10px rgba(90,120,80,.25))}
 .lh-church{display:flex;align-items:center;gap:9px;color:#3c6b42;font-weight:900;font-size:clamp(18px,2.6dvh,22px);line-height:1.2;position:relative;z-index:1}
 .lh-cross{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(180deg,#8fbf7f,#5d9160);color:#fff;font-size:27px;border:3px solid #dcecc9}
 .lh-church small{display:block;font-size:11px;letter-spacing:2px;color:#6b8563;font-weight:700}
-.lh-title{position:relative;z-index:1;font-family:'Noto Sans KR',sans-serif;font-weight:900;letter-spacing:-2px;color:#3f6d45;font-size:clamp(40px,6.8dvh,64px);line-height:1.08;margin-top:2px}
+.lh-title{position:relative;z-index:1;font-family:'Noto Sans KR',sans-serif;font-weight:900;letter-spacing:-2px;color:#3f6d45;font-size:clamp(36px,11vw,52px);line-height:1.15;margin-top:2px;white-space:nowrap}
 .lh-title .note{color:#7ba877;font-size:.72em;letter-spacing:0}
-.lh-profile{flex:none;display:flex;align-items:center;gap:13px;background:rgba(255,253,246,.97);border:2px solid #cfe0ba;border-radius:24px;padding:10px 16px;box-shadow:0 6px 16px rgba(90,120,80,.16)}
+.lh-profile{flex:none;display:flex;align-items:center;gap:12px;overflow:hidden;background:rgba(255,253,246,.97);border:2px solid #cfe0ba;border-radius:24px;padding:10px 16px;box-shadow:0 6px 16px rgba(90,120,80,.16)}
 .lh-avatar{width:54px;height:54px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#a9c98f,#6f9a72);color:#fff;font-size:30px}
 .lh-profile .who{min-width:0;flex:1}
-.lh-profile .name{font-weight:900;font-size:clamp(27px,4dvh,34px);line-height:1.2;color:#223d28;white-space:nowrap}
+.lh-profile .name{font-weight:900;font-size:clamp(26px,3.6dvh,32px);line-height:1.2;color:#223d28;white-space:nowrap}
 .lh-profile .name .badge{color:#6f9a72}
 .lh-profile .hello{font-size:clamp(16px,2.4dvh,19px);line-height:1.3;color:#4a6b4e;white-space:nowrap}
 .lh-done{flex:none;border:0;box-shadow:none;background:#e3efdb;color:#3c6b42;border-radius:999px;padding:9px 13px;font-size:16px;white-space:nowrap}
-.lh-grid{flex:2.25 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
-.lh-btn{position:relative;min-height:0;text-align:left;border-radius:24px;padding:11px 38px 11px 14px;background:rgba(255,253,246,.97);color:#223d28;border:2px solid #cfe0ba;box-shadow:0 6px 16px rgba(90,120,80,.16);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.lh-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.lh-btn{position:relative;min-height:0;overflow:hidden;text-align:left;border-radius:24px;padding:10px 32px 10px 14px;background:rgba(255,253,246,.97);color:#223d28;border:2px solid #cfe0ba;box-shadow:0 6px 16px rgba(90,120,80,.16);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px}
 .lh-btn:after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:36px;font-weight:400;color:#8fbf7f}
-.lh-btn .ico{width:clamp(42px,6.2dvh,58px);height:clamp(42px,6.2dvh,58px);flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,3.6dvh,32px);background:linear-gradient(180deg,#a9c98f,#6f9a72);color:#fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.55)}
-.lh-btn .t{font-weight:900;font-size:clamp(22px,3.3dvh,31px);line-height:1.18;letter-spacing:-1px}
-.lh-btn .d{font-size:clamp(15px,2dvh,18px);line-height:1.35;color:#5a735c;font-weight:500}
+.lh-btn .ico{width:clamp(40px,5.4dvh,50px);height:clamp(40px,5.4dvh,50px);flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,3.6dvh,32px);background:linear-gradient(180deg,#a9c98f,#6f9a72);color:#fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.55)}
+.lh-btn .t{font-weight:900;font-size:clamp(21px,2.9dvh,27px);line-height:1.2;letter-spacing:-1px;white-space:nowrap}
+.lh-btn .d{font-size:clamp(15px,1.9dvh,17px);line-height:1.35;color:#5a735c;font-weight:500}
 .lh-btn.green{background:linear-gradient(160deg,#9dbf95,#6f9a72);border-color:#7ba877;color:#fff}
 .lh-btn.green .ico{background:rgba(255,255,255,.28)}
 .lh-btn.green .d{color:#eef6e6}.lh-btn.green:after{color:#fff}
 .lh-btn.cream .ico{background:linear-gradient(180deg,#f3e5bd,#e4cf9a)}
-.lh-strip{flex:none;display:flex;align-items:center;gap:9px;background:#e8f0dc;border:2px solid #cfe0ba;border-radius:999px;padding:8px 16px;font-size:clamp(15px,2dvh,18px);line-height:1.3;color:#3c6b42;white-space:nowrap;overflow:hidden}
+.lh-strip{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;background:#e8f0dc;border:2px solid #cfe0ba;border-radius:999px;padding:8px 16px;font-size:clamp(15px,2dvh,18px);line-height:1.3;color:#3c6b42;white-space:nowrap;overflow:hidden}
 .lh-strip .right{margin-left:auto;color:#6b8563;font-size:.88em}
-@media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:.75 1 0;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:2.5 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
+@media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:none;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:1 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
 
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
 </style>
@@ -224,14 +224,14 @@ var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
 function leader(id){return (state.leaders||[]).find(function(l){return l.id===id})}
 var LEADER_PEOPLE=[
- {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-21"},
- {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-21"},
- {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-21"},
- {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-21"},
- {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-21"},
- {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-21"},
- {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-21"},
- {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-21"}
+ {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-22"},
+ {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-22"},
+ {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-22"},
+ {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-22"},
+ {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-22"},
+ {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-22"},
+ {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-22"},
+ {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-22"}
 ];
 var LEADER_GROUPS=[
  {label:"주일 오전",en:"SUNDAY AM",icon:"☀",ids:["kim-byeonggu"]},
@@ -329,7 +329,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-21" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-22" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -356,9 +356,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-21" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-22" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-21" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-22" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -443,16 +443,16 @@ function vLeaderHome(){
   var name=l?esc(l.name):"인도자", badge=l&&l.badge?esc(l.badge):"";
   return '<div class="lh-screen">'
     +'<div class="lh-top"><div class="lh-church"><span class="lh-cross">✝</span><span>세계로 중앙교회<small>SEGYERO CENTRAL CHURCH</small></span></div>'
-    +'<div class="lh-title">악보랑<br>나랑 <span class="note">♪</span></div></div>'
+    +'<div class="lh-title">악보랑 나랑 <span class="note">♪</span></div></div>'
     +'<div class="lh-profile"><div class="lh-avatar">🎤</div><div class="who"><div class="name">'+name+(badge?' <span class="badge">'+badge+'</span>':'')+'</div><div class="hello">찬양 인도자님, 안녕하세요!</div></div>'
-    +'<button type="button" class="lh-done" title="첫 화면으로 나가기" onclick="role=\'member\';currentLeader=null;goHome()">✓ 로그인 완료</button></div>'
-    +'<div class="lh-grid">'
-    +'<button type="button" class="lh-btn" onclick="selSong=null;go(\'songs\')"><span class="ico">🎼</span><span class="t">악보<br>올리기</span><span class="d">새 악보를<br>추가해요</span></button>'
-    +'<button type="button" class="lh-btn green" onclick="selSong=null;go(\'songs\')"><span class="ico">✏️</span><span class="t">악보<br>수정하기</span><span class="d">악보를 확인하고<br>편집해요</span></button>'
-    +'<button type="button" class="lh-btn" onclick="go(\'form\')"><span class="ico">🧩</span><span class="t">송폼<br>만들기</span><span class="d">코드와 구조를<br>잡아요</span></button>'
-    +'<button type="button" class="lh-btn cream" onclick="newConti()"><span class="ico">📋</span><span class="t">콘티<br>작성</span><span class="d">예배 순서표를<br>만들어요</span></button>'
     +'</div>'
-    +'<div class="lh-strip"><span>♪ 오늘도 은혜로운 예배를 위해 ♡</span><span class="right">세계로중앙교회 찬양팀</span></div>'
+    +'<div class="lh-grid">'
+    +'<button type="button" class="lh-btn" onclick="selSong=null;go(\'songs\')"><span class="ico">🎼</span><span class="t">악보 올리기</span><span class="d">새 악보를 추가해요</span></button>'
+    +'<button type="button" class="lh-btn green" onclick="selSong=null;go(\'songs\')"><span class="ico">✏️</span><span class="t">악보 수정하기</span><span class="d">악보를 확인하고 편집해요</span></button>'
+    +'<button type="button" class="lh-btn" onclick="go(\'form\')"><span class="ico">🧩</span><span class="t">송폼 만들기</span><span class="d">코드와 구조를 잡아요</span></button>'
+    +'<button type="button" class="lh-btn cream" onclick="newConti()"><span class="ico">📋</span><span class="t">콘티 작성</span><span class="d">예배 순서표를 만들어요</span></button>'
+    +'</div>'
+    +'<div class="lh-strip"><span>♪ 오늘도 은혜로운 예배를 위해 ♡</span></div>'
     +'</div>';
 }
 function vSongs(){
