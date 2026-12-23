@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-42">
+<meta name="app-version" content="2026-12-23-43">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -243,8 +243,11 @@ input.form-strip-input:disabled{color:#23452c;-webkit-text-fill-color:#23452c;op
 /* 악보 사진 + 구간 표시 */
 .form-photo{flex:1 1 0;min-height:0;position:relative;background:#fff;border:2px solid #cfe0ba;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .form-photo{container-type:inline-size}
-/* 악보 제목 아래 송폼: 박스·테두리·배경 없이 글자만, 터치 통과 */
-.score-form{position:absolute;left:2%;top:9.8%;width:96%;transform:translateY(-50%);transform-origin:50% 50%;z-index:3;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font-weight:900;line-height:1.15;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.85)}
+/* 악보 위 송폼: 박스·테두리·배경 없이 글자만. 인도자는 눌러 끌어서 원하는 위치로 이동 */
+.score-form{position:absolute;left:50%;top:9.8%;width:auto;max-width:98%;transform:translate(-50%,-50%);transform-origin:50% 50%;z-index:3;pointer-events:none;text-align:center;white-space:nowrap;font-weight:900;line-height:1.15;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.85);padding:14px 10px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.score-form.draggable{pointer-events:auto;cursor:grab}
+.score-form.dragging{cursor:grabbing;background:rgba(255,255,255,.55);outline:3px dashed #d92d20;outline-offset:2px;border-radius:10px}
+.score-form.dragging:after{content:attr(data-pos);position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);background:#d92d20;color:#fff;font-size:15px;font-weight:900;line-height:1;padding:5px 10px;border-radius:999px;white-space:nowrap;text-shadow:none}
 .zoom-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.form-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .form-photo .noimg{font-size:21px;color:#4f6b47;text-align:center;padding:20px}
 .form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%;z-index:5}
@@ -365,7 +368,7 @@ var state={songs:[],contis:[],leaders:[]};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.songs))state=p;}}catch(e){}
 var view="home", selSong=null, selConti=null, worshipIdx=0, pendingImg="";
 var formSongId=null, formDraft=null, formSelIdx=-1, formVerIdx=0, formDirty=false;
-var formMode="list", formIntN=4, formFontScaleDraft=100, formRawDraft="", formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1, markInput=null;
+var formMode="list", formIntN=4, formFontScaleDraft=100, formPosDraft={x:50,y:9.8}, formRawDraft="", formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1, markInput=null;
 var formZoom={scale:1,x:0,y:0};
 var draftTitle="", draftKey="G", draftVerKey="G";
 if(!Array.isArray(state.leaders))state.leaders=[];
@@ -610,7 +613,7 @@ function addSong(){
   var title=document.getElementById("newTitle").value.trim();
   if(!title){toast("곡 제목을 입력해 주세요");return}
   var key=document.getElementById("newKey").value;
-  state.songs.unshift({id:uid(),title:title,versions:[{id:uid(),key:key,img:pendingImg}],form:[],formRaw:"",marks:[],formFontScale:100});
+  state.songs.unshift({id:uid(),title:title,versions:[{id:uid(),key:key,img:pendingImg}],form:[],formRaw:"",marks:[],formFontScale:100,formPos:{x:50,y:9.8}});
   pendingImg="";draftTitle="";draftKey="G";save();render();toast("💾 악보를 저장했어요");
 }
 function vSongDetail(){
@@ -660,9 +663,16 @@ function itemFormText(i,s){
   if(i&&Array.isArray(i.form))return formText(normalizeFormDraft(i.form));
   return songFormText(s);
 }
-/* 송폼 전체 글씨 크기: 60%~200%, 10% 단계, 기본 100%(현재 자동 크기) */
-function clampFormFontScale(v){var n=Math.round((parseInt(v,10)||100)/10)*10;return Math.max(60,Math.min(200,n))}
+/* 송폼 전체 글씨 크기: 60%~200%(버튼 10% 단계, 두 손가락은 부드럽게), 기본 100%(현재 자동 크기) */
+function clampFormFontScale(v){var n=Math.round(parseFloat(v)||100);return Math.max(60,Math.min(200,n))}
 function itemFormFontScale(i,s){return clampFormFontScale(i&&i.formFontScale!=null?i.formFontScale:(s&&s.formFontScale))}
+/* 악보 위 송폼 글자 위치: 악보 기준 % 좌표(글자 중심), 기본은 제목 아래·코드 위 중간 */
+function clampFormPos(pos){
+  var x=pos?parseFloat(pos.x):NaN, y=pos?parseFloat(pos.y):NaN;
+  if(isNaN(x))x=50; if(isNaN(y))y=9.8;
+  return {x:Math.round(Math.max(2,Math.min(98,x))*10)/10,y:Math.round(Math.max(2,Math.min(98,y))*10)/10};
+}
+function itemFormPos(i,s){return clampFormPos(i&&i.formPos?i.formPos:(s&&s.formPos))}
 function tokenClass(t){
   if(/^int\d+$/.test(t))return "c-int";
   if(/^A\d*$/.test(t))return "c-a";
@@ -736,17 +746,21 @@ function formInputHtml(){
   }
   return h+'</div>';
 }
+function syncFormFontUI(){
+  var scale=clampFormFontScale(formFontScaleDraft);
+  var el=document.getElementById("formTextInput");
+  if(el)el.style.fontSize=formInputFontSize(el.value)+"px";
+  updateScoreFormOverlay(el?el.value:formText(normalizeFormDraft(formDraft||[])));
+  var minus=document.getElementById("formFontMinus"),plus=document.getElementById("formFontPlus");
+  if(minus){minus.disabled=scale<=60;minus.title="송폼 글씨 작게 ("+scale+"%)"}
+  if(plus){plus.disabled=scale>=200;plus.title="송폼 글씨 크게 ("+scale+"%)"}
+}
 function stepFormFontScale(d){
   if(!canEdit())return;
   var next=clampFormFontScale(clampFormFontScale(formFontScaleDraft)+d);
   if(next===clampFormFontScale(formFontScaleDraft))return;
   formFontScaleDraft=next;formDirty=true;
-  var el=document.getElementById("formTextInput");
-  if(el)el.style.fontSize=formInputFontSize(el.value)+"px";
-  updateScoreFormOverlay(el?el.value:formText(normalizeFormDraft(formDraft||[])));
-  var minus=document.getElementById("formFontMinus"),plus=document.getElementById("formFontPlus");
-  if(minus){minus.disabled=next<=60;minus.title="송폼 글씨 작게 ("+next+"%)"}
-  if(plus){plus.disabled=next>=200;plus.title="송폼 글씨 크게 ("+next+"%)"}
+  syncFormFontUI();
 }
 /* 악보 위 송폼 글자: 입력한 원문 그대로 구간별 색으로 나눠요 */
 function scoreFormColored(text){
@@ -787,13 +801,18 @@ function scoreFormFontCqw(text){
 }
 function scoreFormHtml(){
   var text=(formRawDraft&&formRawDraft.trim())?formRawDraft:formText(normalizeFormDraft(formDraft||[]));
-  if(!text)return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw"></div>';
-  return '<div class="score-form" id="scoreForm" aria-hidden="true" style="font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw">'+scoreFormColored(text)+'</div>';
+  var pos=clampFormPos(formPosDraft);
+  var style='left:'+pos.x+'%;top:'+pos.y+'%;font-size:'+scoreFormFontCqw(text).toFixed(2)+'cqw';
+  if(!text)return '<div class="score-form" id="scoreForm" aria-hidden="true" style="'+style+'"></div>';
+  var drag=canEdit()?' draggable" role="button" aria-label="송폼 글자 · 눌러 끌어서 이동" onpointerdown="scoreFormDown(event)"':'" aria-hidden="true"';
+  return '<div class="score-form'+drag+' id="scoreForm" style="'+style+'">'+scoreFormColored(text)+'</div>';
 }
 function updateScoreFormOverlay(text){
   var el=document.getElementById("scoreForm");
   if(!el)return;
+  var pos=clampFormPos(formPosDraft);
   el.innerHTML=scoreFormColored(text);
+  el.style.left=pos.x+"%";el.style.top=pos.y+"%";
   el.style.fontSize=scoreFormFontCqw(text).toFixed(2)+"cqw";
 }
 function onFormTextInput(el){
@@ -835,13 +854,14 @@ function addVersion(){
   s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
 }
 function delVersion(vid){var s=song(selSong);s.versions=s.versions.filter(function(v){return v.id!==vid});save();render()}
-function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;markInput=null;formFontScaleDraft=100;formRawDraft="";formZoom={scale:1,x:0,y:0};go("form")}
+function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;markInput=null;formFontScaleDraft=100;formPosDraft={x:50,y:9.8};formRawDraft="";formZoom={scale:1,x:0,y:0};go("form")}
 function openFormEditor(id){
   var s=song(id);if(!s)return;
   formSongId=id;selSong=id;formContiIdx=-1;formMode="edit";
   formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(s.form||[])));
   formRawDraft=formDraft.length?(s.formRaw||""):"";
   formFontScaleDraft=clampFormFontScale(s.formFontScale);
+  formPosDraft=clampFormPos(s.formPos);
   formMarkDraft=JSON.parse(JSON.stringify(s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formMarkSel=-1;formDirty=false;formCustomOpen=false;formCustomText="";markInput=null;formZoom={scale:1,x:0,y:0};
   var firstInt=formDraft.find(function(f){return /^int(\d+)$/.test(f.part)});
@@ -857,6 +877,7 @@ function openContiFormEditor(idx){
   formDraft=normalizeFormDraft(JSON.parse(JSON.stringify(itemForm(i,s)||[])));
   formRawDraft=formDraft.length?((i&&i.formRaw)||(Array.isArray(i.form)?"":(s.formRaw||""))):"";
   formFontScaleDraft=itemFormFontScale(i,s);
+  formPosDraft=itemFormPos(i,s);
   formMarkDraft=JSON.parse(JSON.stringify(i.marks||s.marks||[]));
   formSelIdx=formDraft.length?formDraft.length-1:-1;formDirty=false;
   render();
@@ -889,7 +910,7 @@ function markPopHtml(){
   }
   if(!canEdit())return "";
   var m=formMarkDraft&&formMarkDraft[formMarkSel];
-  if(!m)return '<div class="mark-hint">두 손가락으로 확대 · 악보를 누른 채 움직이면 포인터 · 떼면 바로 입력</div>';
+  if(!m)return '<div class="mark-hint">송폼 글자는 끌어서 이동 · 두 손가락으로 확대 · 악보를 누르면 포인터 입력</div>';
   var cur=m.color&&MARK_COLORS[m.color]?m.color:"red";
   return '<div class="mark-ctl" onpointerdown="event.stopPropagation()">'
     +'<button type="button" aria-label="글자 줄이기" onclick="stepMarkSize(-4)">−</button><span class="size-num">'+markSize(m)+'</span><button type="button" aria-label="글자 키우기" onclick="stepMarkSize(4)">+</button>'
@@ -1093,7 +1114,7 @@ function delMark(){
   formMarkDraft.splice(formMarkSel,1);formMarkSel=-1;formDirty=true;render();
 }
 /* 악보 확대/이동 + 가상 포인터: 확대·팬 상태에서도 악보 기준 % 좌표로 저장 */
-var markDrag=null, photoPointers={}, pinchState=null, pendingPlace=null, lastTap=null;
+var markDrag=null, photoPointers={}, pinchState=null, formPinchState=null, pendingPlace=null, lastTap=null;
 function clampZoom(rect){
   formZoom.scale=Math.max(1,Math.min(6,formZoom.scale));
   if(formZoom.scale<=1.001){formZoom.scale=1;formZoom.x=0;formZoom.y=0;return}
@@ -1153,7 +1174,9 @@ function startPinch(rect){
   pinchState={rect:rect,dist:Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
     scale:formZoom.scale,mid:mid,
     cx:(mid.x-formZoom.x)/formZoom.scale,cy:(mid.y-formZoom.y)/formZoom.scale};
+  if(markDrag&&markDrag.kind==="scoreform"&&markDrag.moved)formDirty=true;
   markDrag=null;hideVPointer();
+  var sf=document.getElementById("scoreForm");if(sf)sf.classList.remove("dragging");
   if(pendingPlace){clearTimeout(pendingPlace.timer);pendingPlace=null}
 }
 function photoDown(ev){
@@ -1194,8 +1217,42 @@ function markDown(ev,idx){
   markDrag={kind:"mark",id:ev.pointerId,idx:idx,rect:rect,pos:pos,el:ev.currentTarget,startX:ev.clientX,startY:ev.clientY,at:Date.now(),moved:false};
   showVPointer(photo,pos,"여기로 이동");
 }
+/* 악보 위 송폼 글자 드래그: 한 손가락 이동, 글자 위 두 손가락은 크기 조절 */
+function scoreFormDown(ev){
+  if(!canEdit()||markInput)return;
+  ev.preventDefault();ev.stopPropagation();
+  var photo=document.getElementById("formPhoto");if(!photo)return;
+  try{photo.setPointerCapture(ev.pointerId)}catch(e){}
+  photoPointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+  var rect=photo.getBoundingClientRect();
+  if(markDrag&&markDrag.kind==="scoreform"&&Object.keys(photoPointers).length>=2){
+    var pts=Object.keys(photoPointers).map(function(k){return photoPointers[k]});
+    formPinchState={dist:Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),scale:clampFormFontScale(formFontScaleDraft),changed:false};
+    if(markDrag.el)markDrag.el.setAttribute("data-pos","글씨 크기 "+clampFormFontScale(formFontScaleDraft)+"%");
+    return;
+  }
+  if(Object.keys(photoPointers).length>=2){startPinch(rect);return}
+  if(pendingPlace){clearTimeout(pendingPlace.timer);pendingPlace=null}
+  formMarkSel=-1;
+  markDrag={kind:"scoreform",id:ev.pointerId,rect:rect,el:ev.currentTarget,startX:ev.clientX,startY:ev.clientY,startPos:clampFormPos(formPosDraft),at:Date.now(),moved:false};
+  ev.currentTarget.classList.add("dragging");
+  ev.currentTarget.setAttribute("data-pos","끌어서 이동");
+}
 document.addEventListener("pointermove",function(ev){
   if(photoPointers[ev.pointerId])photoPointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+  if(formPinchState&&Object.keys(photoPointers).length>=2){
+    ev.preventDefault();
+    var fpts=Object.keys(photoPointers).map(function(k){return photoPointers[k]});
+    var fdist=Math.max(10,Math.hypot(fpts[0].x-fpts[1].x,fpts[0].y-fpts[1].y));
+    var nextScale=clampFormFontScale(formPinchState.scale*fdist/formPinchState.dist);
+    if(nextScale!==clampFormFontScale(formFontScaleDraft)){
+      formFontScaleDraft=nextScale;formPinchState.changed=true;formDirty=true;
+      syncFormFontUI();
+      var sfEl=document.getElementById("scoreForm");
+      if(sfEl)sfEl.setAttribute("data-pos","글씨 크기 "+nextScale+"%");
+    }
+    return;
+  }
   if(pinchState&&Object.keys(photoPointers).length>=2){
     ev.preventDefault();
     var pts=Object.keys(photoPointers).map(function(k){return photoPointers[k]});
@@ -1215,6 +1272,18 @@ document.addEventListener("pointermove",function(ev){
     formZoom.y=markDrag.zoomY+(ev.clientY-markDrag.startY);
     clampZoom(markDrag.rect);applyZoom();return;
   }
+  if(markDrag.kind==="scoreform"){
+    var dx=(ev.clientX-markDrag.startX)/(markDrag.rect.width*formZoom.scale)*100;
+    var dy=(ev.clientY-markDrag.startY)/(markDrag.rect.height*formZoom.scale)*100;
+    formPosDraft=clampFormPos({x:markDrag.startPos.x+dx,y:markDrag.startPos.y+dy});
+    if(markDrag.el){
+      markDrag.el.style.left=formPosDraft.x+"%";
+      markDrag.el.style.top=formPosDraft.y+"%";
+      markDrag.el.setAttribute("data-pos","여기에 놓기");
+    }
+    return;
+  }
+  if(markDrag.kind==="ignore")return;
   var pos=pointerPos(ev,markDrag.rect);
   markDrag.pos=pos;
   if(markDrag.kind==="mark"){
@@ -1240,13 +1309,26 @@ function handleTapZoom(d){
 }
 function endPointer(ev,cancelled){
   delete photoPointers[ev.pointerId];
+  if(formPinchState){
+    if(Object.keys(photoPointers).length<2){
+      formPinchState=null;
+      var rest=Object.keys(photoPointers);
+      if(rest.length&&markDrag)markDrag={kind:"ignore",id:Number(rest[0])};
+      else{markDrag=null;render()}
+    }
+    return;
+  }
   if(pinchState){
     if(Object.keys(photoPointers).length<2)pinchState=null;
     return;
   }
   if(!markDrag||markDrag.id!==ev.pointerId)return;
   var d=markDrag;markDrag=null;hideVPointer();
-  if(cancelled){render();return}
+  if(d.kind==="ignore"){render();return}
+  if(cancelled){
+    if(d.kind==="scoreform")formPosDraft=d.startPos;
+    render();return;
+  }
   var quick=!d.moved&&Date.now()-d.at<450;
   if(d.kind==="place"){
     if(quick&&handleTapZoom(d))return;
@@ -1255,6 +1337,9 @@ function endPointer(ev,cancelled){
     render();var el=document.getElementById("markText");if(el)el.focus();
   }else if(d.kind==="pan"){
     if(quick)handleTapZoom(d);
+  }else if(d.kind==="scoreform"){
+    if(d.moved)formDirty=true;
+    render();
   }else{
     if(d.moved)formDirty=true;
     render();
@@ -1274,6 +1359,7 @@ function saveForm(){
     c.items[formContiIdx].form=JSON.parse(JSON.stringify(formDraft||[]));
     c.items[formContiIdx].formRaw=rawToSave;
     c.items[formContiIdx].formFontScale=clampFormFontScale(formFontScaleDraft);
+    c.items[formContiIdx].formPos=clampFormPos(formPosDraft);
     c.items[formContiIdx].marks=JSON.parse(JSON.stringify(formMarkDraft||[]));
     formDirty=false;save();render();toast("💾 콘티 송폼을 저장했어요 · 원래 악보는 그대로예요");
     return;
@@ -1282,6 +1368,7 @@ function saveForm(){
   s.form=JSON.parse(JSON.stringify(formDraft||[]));
   s.formRaw=rawToSave;
   s.formFontScale=clampFormFontScale(formFontScaleDraft);
+  s.formPos=clampFormPos(formPosDraft);
   s.marks=JSON.parse(JSON.stringify(formMarkDraft||[]));
   formDirty=false;save();render();toast("💾 송폼을 저장했어요");
 }
@@ -1338,7 +1425,7 @@ function contiSongPreview(){
 function addItem(){
   var c=conti(),sid=document.getElementById("addSongSel").value,key=document.getElementById("addKeySel").value;
   var s=song(sid);
-  c.items.push({songId:sid,key:key,form:JSON.parse(JSON.stringify((s&&s.form)||[])),formRaw:(s&&s.formRaw)||"",formFontScale:clampFormFontScale(s&&s.formFontScale),marks:JSON.parse(JSON.stringify((s&&s.marks)||[]))});save();render();toast("곡을 넣었어요");
+  c.items.push({songId:sid,key:key,form:JSON.parse(JSON.stringify((s&&s.form)||[])),formRaw:(s&&s.formRaw)||"",formFontScale:clampFormFontScale(s&&s.formFontScale),formPos:clampFormPos(s&&s.formPos),marks:JSON.parse(JSON.stringify((s&&s.marks)||[]))});save();render();toast("곡을 넣었어요");
 }
 function delItem(idx){conti().items.splice(idx,1);save();render()}
 function moveItem(idx,d){var a=conti().items,j=idx+d;if(j<0||j>=a.length)return;var t=a[idx];a[idx]=a[j];a[j]=t;save();render()}
