@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-31">
+<meta name="app-version" content="2026-12-23-32">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -204,7 +204,7 @@ nav button:active,nav button:focus-visible{animation:none}
 
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
 
-/* 송폼 편집 3화면: 악보함 목록 → 송폼 편집(악보 크게+표시) → 송폼 버튼, 한 화면 */
+/* 송폼 편집 4화면: 악보함 목록 → 송폼 편집(악보 크게+표시) → 송폼 틀 고르기 → 송폼 버튼, 한 화면 */
 body.form-mode header{display:none}
 main.form-main{overflow:hidden;padding:2px}
 .form-screen{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -237,15 +237,39 @@ main.form-main{overflow:hidden;padding:2px}
 .form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%;z-index:5}
 .form-ver button{font-size:17px;padding:5px 12px;border-radius:999px;background:rgba(232,240,220,.94);color:#3c6b42;box-shadow:none;border:2px solid #b9d2a8}
 .form-ver button.on{background:#3d9150;color:#fff;border-color:#3d9150}
-.score-mark{position:absolute;z-index:4;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border:0;box-shadow:none;padding:0 7px;margin:0;border-radius:10px;color:#e03131;font-weight:900;font-size:clamp(30px,4.6dvh,40px);line-height:1.15;cursor:grab;touch-action:none}
+.form-photo{touch-action:none}
+.score-mark{position:absolute;z-index:4;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border:0;box-shadow:none;padding:0 7px;margin:0;border-radius:10px;color:#d92d20;font-weight:900;line-height:1.15;cursor:grab;touch-action:none;white-space:nowrap}
 .score-mark.sel{outline:3px solid #f2c14e;background:#fff3bf;box-shadow:0 0 12px rgba(255,95,210,.7),0 0 22px rgba(95,242,200,.6)}
-.score-repeat{position:absolute;z-index:4;transform:translateY(-50%);height:26px;background:none;border:0;border-bottom:4px dashed #e03131;box-shadow:none;padding:0;margin:0;border-radius:0;cursor:grab;touch-action:none}
-.score-repeat span{position:absolute;right:-4px;top:-24px;color:#e03131;font-weight:900;font-size:22px;line-height:1}
-.score-repeat.sel{border-bottom-color:#c2255c;filter:drop-shadow(0 0 6px rgba(255,95,210,.9))}
-.mark-bar{flex:none;display:flex;align-items:center;gap:6px}
-.mark-bar .lab{flex:none;font-size:17px;font-weight:900;color:#3c6b42}
-.mark-bar button{flex:1;font-size:19px;padding:8px 2px;border-radius:14px;background:#fffef8;color:#e03131;border:2px solid #e8b4ae}
-.mark-bar button.del{flex:1.5;color:#b3261e;background:#ffe7e2;border-color:#f0c4be}
+.score-repeat{position:absolute;z-index:4;transform:translateY(-50%);height:26px;background:none;border:0;border-bottom:4px dashed #d92d20;box-shadow:none;padding:0;margin:0;border-radius:0;cursor:grab;touch-action:none}
+.score-repeat span{position:absolute;right:-4px;color:#d92d20;font-weight:900;line-height:1}
+.score-repeat.sel{filter:drop-shadow(0 0 6px rgba(255,95,210,.9))}
+.mark-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;pointer-events:none;background:rgba(44,90,56,.88);color:#fff;font-size:16px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.vpointer{position:absolute;z-index:9;width:54px;height:54px;transform:translate(-50%,-50%);pointer-events:none;display:none}
+.vpointer:before,.vpointer:after{content:"";position:absolute;background:#d92d20;box-shadow:0 0 6px rgba(255,255,255,.95)}
+.vpointer:before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%)}
+.vpointer:after{top:50%;left:0;height:3px;width:100%;transform:translateY(-50%)}
+.vpointer .ring{position:absolute;inset:9px;border:4px solid #d92d20;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:0 0 0 3px #fff,0 0 14px rgba(217,45,32,.8)}
+.vpointer .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#d92d20;border:2px solid #fff;transform:translate(-50%,-50%);z-index:2}
+.vpointer .tag{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:#d92d20;color:#fff;font-size:15px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.vguide{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;display:none}
+.mark-pop{position:absolute;z-index:10;width:min(330px,94%);background:#fffef8;border:3px solid #3d9150;border-radius:20px;padding:12px;box-shadow:0 10px 30px rgba(35,69,44,.35)}
+.mark-pop .pop-title{font-size:19px;font-weight:900;color:#2c5a38;margin-bottom:8px}
+.mark-pop input{width:100%;margin:0;font-size:24px;font-weight:800;padding:10px 12px;text-align:center}
+.mark-chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.mark-chips button{flex:1;font-size:19px;padding:8px 2px;border-radius:12px;background:#e8f0dc;color:#2c5a38;border:2px solid #b9d2a8}
+.mark-pop .pop-btns{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:10px}
+.mark-pop .pop-btns button{font-size:21px;padding:11px 4px;border-radius:15px}
+.mark-ctl{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:10;width:min(460px,97%);background:rgba(255,254,248,.97);border:3px solid #3d9150;border-radius:20px;padding:9px;box-shadow:0 10px 30px rgba(35,69,44,.32)}
+.mark-ctl .row{display:flex;align-items:center;gap:7px}
+.mark-ctl .row+.row{margin-top:7px}
+.mark-ctl .lab{flex:none;font-size:17px;font-weight:900;color:#2c5a38}
+.mark-ctl button{flex:1;font-size:19px;padding:9px 2px;border-radius:13px;background:#e8f0dc;color:#2c5a38;border:2px solid #b9d2a8}
+.mark-ctl .size-num{flex:none;min-width:52px;text-align:center;font-size:21px;font-weight:900;color:#23452c}
+.mark-ctl button.col-red{background:#ffe7e2;color:#d92d20;border-color:#f0a49c}
+.mark-ctl button.col-green{background:#dcefe0;color:#14532d;border-color:#8fc7a0}
+.mark-ctl button.col-blue{background:#dbeafe;color:#1c6dd9;border-color:#a8c8f5}
+.mark-ctl button.on{outline:3px solid #f2c14e;box-shadow:0 0 10px rgba(242,193,78,.9)}
+.mark-ctl button.del{background:#ffe7e2;color:#b3261e;border-color:#f0c4be}
 .form-actions{flex:none;display:grid;grid-template-columns:1fr 1.35fr;gap:9px}
 .form-actions button{font-size:clamp(22px,3dvh,26px);padding:13px 8px;border-radius:18px}
 .form-note{flex:none;text-align:center;font-size:18px;color:#4a6b4e;padding:6px}
@@ -273,7 +297,16 @@ main.form-main{overflow:hidden;padding:2px}
 .custom-row button{flex:none;font-size:20px;padding:10px 18px}
 .form-done{flex:none;width:100%;font-size:clamp(24px,3.2dvh,28px);padding:14px;border-radius:19px}
 .song-info-btn{flex:none;font-size:17px;padding:8px 13px;border-radius:999px}
-@media (max-height:720px){.form-screen{gap:6px}.form-head{padding:7px 11px}.form-song{padding:10px 12px}.form-strip{padding:8px 12px}.pad{gap:6px}.pad button{padding:8px 3px}.form-actions button{padding:11px 6px}.mark-bar button{padding:7px 2px;font-size:18px}.form-done{padding:12px}}
+/* 송폼 틀 고르기 화면: 직접 고치기 큰 버튼 + 틀 카드 4개, 한 화면 */
+.tpl-direct{flex:none;width:100%;border-radius:19px;padding:11px 12px;line-height:1.2}
+.tpl-direct .t{display:block;font-size:clamp(23px,3.2dvh,28px);font-weight:900}
+.tpl-direct .d{display:block;font-size:16px;font-weight:700;opacity:.92;margin-top:2px}
+.tpl-list{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,1fr);gap:8px}
+.tpl-card{min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:#fffef8;border:3px solid #b9d2a8;border-radius:20px;padding:9px 15px;box-shadow:0 4px 12px rgba(90,120,80,.14)}
+.tpl-card:hover,.tpl-card:focus-visible,.tpl-card:active{border-color:transparent;background:linear-gradient(#fffef8,#fffef8) padding-box,conic-gradient(from var(--neon-a),#ff5fd2,#ffd93d,#5ff2c8,#6ee7ff,#b388ff,#ff8fb2,#ff5fd2) border-box;animation:neon-run 1.2s linear infinite;box-shadow:0 0 14px rgba(255,95,210,.55),0 0 28px rgba(95,242,200,.45)}
+.tpl-name{font-size:clamp(22px,3dvh,27px);font-weight:900;line-height:1.15;color:#23452c}
+.tpl-preview{font-size:clamp(20px,2.9dvh,27px);font-weight:900;line-height:1.25;word-break:break-all}
+@media (max-height:720px){.form-screen{gap:6px}.form-head{padding:7px 11px}.form-song{padding:10px 12px}.form-strip{padding:8px 12px}.pad{gap:6px}.pad button{padding:8px 3px}.form-actions button{padding:11px 6px}.form-done{padding:12px}.tpl-list{gap:6px}.tpl-card{padding:7px 13px}.tpl-direct{padding:9px 12px}}
 
 </style>
 </head>
@@ -321,7 +354,7 @@ var state={songs:[],contis:[],leaders:[]};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.songs))state=p;}}catch(e){}
 var view="home", selSong=null, selConti=null, worshipIdx=0, pendingImg="";
 var formSongId=null, formDraft=null, formSelIdx=-1, formVerIdx=0, formDirty=false;
-var formMode="list", formIntN=4, formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1;
+var formMode="list", formIntN=4, formMarkDraft=[], formMarkSel=-1, formCustomOpen=false, formCustomText="", formContiIdx=-1, markInput=null;
 var draftTitle="", draftKey="G", draftVerKey="G";
 if(!Array.isArray(state.leaders))state.leaders=[];
 var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
@@ -630,6 +663,22 @@ function formStripHtml(form,clickable,small){
   return '<div class="form-strip'+(small?" small":"")+'">'+inner+'</div>';
 }
 function formHtml(s){return formStripHtml((s&&s.form)||[],false,true)}
+/* 송폼 틀 4개: "~" 토큰이 있는 자리는 ~로, 없는 자리는 띄어쓰기로 표시돼요 (예: B1~B1과 B1 B1 B1, int4물) */
+var FORM_TEMPLATES=[
+  {name:"기본 틀",parts:["int4","~","A1","~","A2","~","B1","~","B1","~","out","~","기도"]},
+  {name:"간주 물려서 틀",parts:["int4","~","A1","~","A2","~","B1","~","int4","물","~","B1","B1","B1","~","C","~","D","~","out","~","기도"]},
+  {name:"절 많은 곡 틀",parts:["int4","~","A1","A2","A3","A4","~","B1","~","out","~","기도"]},
+  {name:"후렴 반복 틀",parts:["int4","~","A1","~","A2","~","B1","~","B1","~","B1","~","기도"]}
+];
+function templateForm(t){return t.parts.map(function(p){return {part:p,repeat:1}})}
+function tplPreviewHtml(form){
+  var inner="";
+  form.forEach(function(f,i){
+    if(i&&needSpace(form[i-1],f))inner+=" ";
+    inner+='<span class="'+tokenClass(f.part)+'">'+esc(tokText(f))+'</span>';
+  });
+  return inner;
+}
 function saveTitle(){var s=song(selSong);s.title=document.getElementById("editTitle").value.trim()||s.title;save();render();toast("💾 저장했어요")}
 function delSong(){if(!confirm("이 곡을 삭제할까요?"))return;state.songs=state.songs.filter(function(s){return s.id!==selSong});selSong=null;save();render();toast("삭제했어요")}
 function pickVersion(input){
@@ -641,13 +690,13 @@ function addVersion(){
   s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
 }
 function delVersion(vid){var s=song(selSong);s.versions=s.versions.filter(function(v){return v.id!==vid});save();render()}
-function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;go("form")}
+function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;formMode="list";formMarkDraft=[];formMarkSel=-1;formCustomOpen=false;formCustomText="";formContiIdx=-1;markInput=null;go("form")}
 function openFormEditor(id){
   var s=song(id);if(!s)return;
   formSongId=id;selSong=id;formContiIdx=-1;formMode="edit";
   formDraft=JSON.parse(JSON.stringify(s.form||[]));
   formMarkDraft=JSON.parse(JSON.stringify(s.marks||[]));
-  formSelIdx=formDraft.length?formDraft.length-1:-1;formMarkSel=-1;formDirty=false;formCustomOpen=false;formCustomText="";
+  formSelIdx=formDraft.length?formDraft.length-1:-1;formMarkSel=-1;formDirty=false;formCustomOpen=false;formCustomText="";markInput=null;
   var firstInt=formDraft.find(function(f){return /^int(\d+)$/.test(f.part)});
   formIntN=firstInt?Math.max(2,Math.min(16,parseInt(firstInt.part.slice(3),10)||4)):4;
   var vi=s.versions.findIndex(function(v){return v.img});formVerIdx=vi>=0?vi:0;
@@ -663,14 +712,42 @@ function openContiFormEditor(idx){
   formSelIdx=formDraft.length?formDraft.length-1:-1;formDirty=false;
   render();
 }
+var MARK_COLORS={red:"#d92d20",green:"#14532d",blue:"#1c6dd9"};
+function markColor(m){return MARK_COLORS[m&&m.color]||MARK_COLORS.red}
+function markSize(m){var n=parseInt(m&&m.size,10);return isNaN(n)?36:Math.max(18,Math.min(72,n))}
 function marksHtml(){
   return (formMarkDraft||[]).map(function(m,idx){
-    var sel=idx===formMarkSel?" sel":"";
+    var sel=idx===formMarkSel?" sel":"", col=markColor(m), size=markSize(m);
     if(m.type==="repeat"){
-      return '<button type="button" aria-label="반복 점선 표시" class="score-repeat'+sel+'" style="left:'+m.x+'%;top:'+m.y+'%;width:'+(m.w||70)+'%" onpointerdown="markDown(event,'+idx+')"><span>x2</span></button>';
+      return '<button type="button" aria-label="반복 점선 표시" class="score-repeat'+sel+'" style="left:'+m.x+'%;top:'+m.y+'%;width:'+(m.w||70)+'%;border-bottom-color:'+col+';border-bottom-width:'+Math.max(3,Math.round(size/9))+'px" onpointerdown="markDown(event,'+idx+')"><span style="color:'+col+';font-size:'+Math.round(size*.62)+'px;top:-'+Math.round(size*.72)+'px">'+esc(m.label||"x2")+'</span></button>';
     }
-    return '<button type="button" aria-label="'+esc(m.label)+' 구간 표시" class="score-mark'+sel+'" style="left:'+m.x+'%;top:'+m.y+'%" onpointerdown="markDown(event,'+idx+')">'+esc(m.label)+'</button>';
+    return '<button type="button" aria-label="'+esc(m.label)+' 표시" class="score-mark'+sel+'" style="left:'+m.x+'%;top:'+m.y+'%;color:'+col+';font-size:'+size+'px" onpointerdown="markDown(event,'+idx+')">'+esc(m.label)+'</button>';
   }).join("");
+}
+function markPopHtml(){
+  if(!canEdit())return "";
+  if(markInput){
+    var above=markInput.y>34;
+    var st='left:'+Math.max(18,Math.min(82,markInput.x))+'%;top:'+markInput.y+'%;transform:translate(-50%,'+(above?"calc(-100% - 20px)":"20px")+')';
+    return '<div class="mark-pop" style="'+st+'" onpointerdown="event.stopPropagation()">'
+      +'<div class="pop-title">'+(markInput.editIdx>=0?"글자 바꾸기":"이 자리에 글자 입력")+'</div>'
+      +'<input id="markText" value="'+esc(markInput.text||"")+'" placeholder="예: A, 기도, 빌드업" maxlength="20" oninput="markInput.text=this.value" onkeydown="if(event.key===\'Enter\')confirmMark()">'
+      +'<div class="mark-chips">'+["A","B","C","D","점선 x2","기도"].map(function(t){return '<button type="button" onclick="quickMark(\''+t+'\')">'+t+'</button>'}).join("")+'</div>'
+      +'<div class="pop-btns"><button type="button" class="btn-soft" onclick="cancelMark()">취소</button>'
+      +'<button type="button" class="btn-green" onclick="confirmMark()">확인</button></div></div>';
+  }
+  var m=formMarkDraft&&formMarkDraft[formMarkSel];
+  if(!m)return '<div class="mark-hint">악보를 누른 채 움직이면 포인터가 나타나요 · 떼면 글자 입력</div>';
+  var cur=m.color&&MARK_COLORS[m.color]?m.color:"red";
+  return '<div class="mark-ctl" onpointerdown="event.stopPropagation()">'
+    +'<div class="row"><span class="lab">글자 크기</span><button type="button" aria-label="글자 줄이기" onclick="stepMarkSize(-4)">− 작게</button><span class="size-num">'+markSize(m)+'</span><button type="button" aria-label="글자 키우기" onclick="stepMarkSize(4)">+ 크게</button></div>'
+    +'<div class="row"><span class="lab">색깔</span>'
+    +'<button type="button" class="col-red'+(cur==="red"?" on":"")+'" onclick="setMarkColor(\'red\')">● 빨강</button>'
+    +'<button type="button" class="col-green'+(cur==="green"?" on":"")+'" onclick="setMarkColor(\'green\')">● 진녹</button>'
+    +'<button type="button" class="col-blue'+(cur==="blue"?" on":"")+'" onclick="setMarkColor(\'blue\')">● 파랑</button></div>'
+    +'<div class="row"><button type="button" onclick="editMarkText()">✏️ 글자 바꾸기</button>'
+    +'<button type="button" class="del" onclick="delMark()">🗑 지우기</button>'
+    +'<button type="button" onclick="closeMarkSel()">닫기</button></div></div>';
 }
 function vForm(){
   if(!state.songs.length)return '<div class="form-screen"><div class="form-head"><h2>🎼 악보함</h2></div><div class="card"><div class="empty">먼저 악보함에 곡을 올려 주세요 🎼</div><button class="btn-gold" style="width:100%" onclick="go(\'songs\')">🎼 악보 올리기</button></div></div>';
@@ -684,31 +761,39 @@ function vForm(){
   var s=song(formSongId);
   if(!formDraft)formDraft=JSON.parse(JSON.stringify(s.form||[]));
   var keys=s.versions.map(function(v){return v.key}).join(" · ");
+  if(formMode==="templates"&&canEdit())return vFormTemplates(s,keys);
   if(formMode==="buttons"&&canEdit())return vFormButtons(s,keys);
   var ver=s.versions[formVerIdx]||s.versions[0]||{};
   var h='<div class="form-screen">'
     +'<div class="form-head"><button type="button" class="btn-soft head-btn" onclick="backFormList()">'+(formContiIdx>=0?"콘티로":"악보 목록")+'</button><div style="min-width:0;flex:1"><h2>송폼 편집</h2><div class="sub">'+esc(s.title)+' · '+esc(keys)+' 키'+(formDirty?" · 저장 전이에요":"")+'</div></div>'
     +(formContiIdx<0?'<button type="button" class="btn-soft head-btn" onclick="goSongInfo()">정보</button>':"")+'</div>'
     +formStripHtml(formDraft,true,false)
-    +'<div class="form-photo" id="formPhoto">'+(ver.img?'<img src="'+ver.img+'" alt="악보">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
-    +marksHtml()
-    +(s.versions.length>1?'<div class="form-ver">'+s.versions.map(function(v,idx){return '<button type="button" class="'+(idx===formVerIdx?"on":"")+'" onclick="formVerIdx='+idx+';render()">'+esc(v.key)+' 키</button>'}).join("")+'</div>':"")
+    +'<div class="form-photo" id="formPhoto" onpointerdown="photoDown(event)">'+(ver.img?'<img src="'+ver.img+'" alt="악보" draggable="false">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
+    +marksHtml()+markPopHtml()
+    +(s.versions.length>1?'<div class="form-ver">'+s.versions.map(function(v,idx){return '<button type="button" class="'+(idx===formVerIdx?"on":"")+'" onpointerdown="event.stopPropagation()" onclick="formVerIdx='+idx+';render()">'+esc(v.key)+' 키</button>'}).join("")+'</div>':"")
     +'</div>';
   if(canEdit()){
-    h+='<div class="mark-bar"><span class="lab">악보 표시</span>'
-      +["A","B","C","D"].map(function(L){return '<button type="button" onclick="addMark(\''+L+'\')">'+L+'</button>'}).join("")
-      +'<button type="button" onclick="addMark(\'repeat\')">점선 x2</button>'
-      +'<button type="button" class="del" onclick="delMark()">표시 지우기</button></div>'
-      +'<div class="form-actions"><button type="button" class="btn-soft" onclick="openFormButtons()">✏️ 수정하기</button>'
+    h+='<div class="form-actions"><button type="button" class="btn-soft" onclick="openFormTemplates()">✏️ 수정하기</button>'
       +'<button type="button" class="btn-gold" onclick="saveForm()">💾 저장하기</button></div>';
   }else{
     h+='<div class="form-note">팀원은 송폼을 볼 수 있어요.</div>';
   }
   return h+'</div>';
 }
+function vFormTemplates(s,keys){
+  var has=formDraft&&formDraft.length;
+  var h='<div class="form-screen">'
+    +'<div class="form-head"><button type="button" class="btn-soft head-btn" onclick="closeFormTemplates()">편집으로</button><div style="min-width:0;flex:1"><h2>송폼 틀 고르기</h2><div class="sub">'+esc(s.title)+' · '+esc(keys)+' 키</div></div></div>'
+    +'<button type="button" class="btn-green tpl-direct" onclick="openFormButtons()"><span class="t">✏️ 지금 송폼 직접 고치기</span><span class="d">'+(has?"지금 송폼 그대로 버튼 화면으로 가요":"지금 송폼이 없어요 · 빈 화면에서 직접 만들어요")+'</span></button>'
+    +'<div class="tpl-list">'+FORM_TEMPLATES.map(function(t,idx){
+      return '<button type="button" class="tpl-card" onclick="pickFormTemplate('+idx+')"><span class="tpl-name">'+(idx+1)+'. '+esc(t.name)+'</span><span class="tpl-preview">'+tplPreviewHtml(templateForm(t))+'</span></button>';
+    }).join("")+'</div>'
+    +'</div>';
+  return h;
+}
 function vFormButtons(s,keys){
   var h='<div class="form-screen">'
-    +'<div class="form-head"><div style="min-width:0;flex:1"><h2>송폼 버튼</h2><div class="sub">'+esc(s.title)+' · '+esc(keys)+' 키</div></div></div>'
+    +'<div class="form-head"><div style="min-width:0;flex:1"><h2>송폼 버튼</h2><div class="sub">'+esc(s.title)+' · '+esc(keys)+' 키</div></div><button type="button" class="btn-soft head-btn" onclick="openFormTemplates()">틀 고르기</button></div>'
     +formStripHtml(formDraft,true,false)
     +'<div class="pad-tools"><button type="button" class="btn-soft" onclick="moveForm(-1)">← 순서</button><button type="button" class="btn-soft" onclick="moveForm(1)">순서 →</button><button type="button" class="btn-soft" onclick="clearForm()">전부 지우기</button></div>'
     +'<div class="int-row"><button type="button" class="int-btn" onclick="addInt()">int</button>'
@@ -725,6 +810,13 @@ function vFormButtons(s,keys){
     +'<button type="button" class="btn-green form-done" onclick="doneFormButtons()">완료</button>'
     +'</div>';
   return h;
+}
+function openFormTemplates(){if(!canEdit()){toast("인도자만 수정할 수 있어요");return}formMode="templates";render()}
+function closeFormTemplates(){formMode="edit";render()}
+function pickFormTemplate(idx){
+  if(!canEdit()){toast("인도자만 수정할 수 있어요");return}
+  var t=FORM_TEMPLATES[idx];if(!t)return;
+  formDraft=templateForm(t);formSelIdx=0;formIntN=4;formCustomOpen=false;formCustomText="";formDirty=true;formMode="buttons";render();
 }
 function openFormButtons(){if(!canEdit()){toast("인도자만 수정할 수 있어요");return}formMode="buttons";render()}
 function doneFormButtons(){cleanDraft();formMode="edit";formCustomOpen=false;render()}
@@ -809,48 +901,134 @@ function moveForm(d){
   var t=formDraft[formSelIdx];formDraft[formSelIdx]=formDraft[j];formDraft[j]=t;formSelIdx=j;
   cleanDraft();formDirty=true;render();
 }
-function addMark(label){
-  if(!canEdit())return;
+function quickMark(t){if(!markInput)return;markInput.text=t;confirmMark()}
+function cancelMark(){markInput=null;render()}
+function confirmMark(){
+  if(!canEdit()||!markInput)return;
+  var el=document.getElementById("markText");
+  var t=((el?el.value:markInput.text)||"").trim();
+  if(!t){toast("글자를 입력해 주세요");if(el)el.focus();return}
   if(!Array.isArray(formMarkDraft))formMarkDraft=[];
-  if(label==="repeat"){
-    formMarkDraft.push({type:"repeat",label:"x2",x:8,y:86,w:70});
+  if(markInput.editIdx>=0&&formMarkDraft[markInput.editIdx]){
+    var m=formMarkDraft[markInput.editIdx];
+    if(t==="점선 x2"||t==="x2"){m.type="repeat";m.label="x2";if(!m.w)m.w=70;m.x=Math.max(0,Math.min(100-m.w,m.x-35))}
+    else{m.type="mark";m.label=t;delete m.w}
+    formMarkSel=markInput.editIdx;
+  }else if(t==="점선 x2"||t==="x2"){
+    formMarkDraft.push({type:"repeat",label:"x2",x:Math.round(Math.max(0,Math.min(30,markInput.x-35))*10)/10,y:markInput.y,w:70,size:36,color:"red"});
+    formMarkSel=formMarkDraft.length-1;
   }else{
-    var base={A:14,B:38,C:62,D:80}[label]||20;
-    var same=formMarkDraft.filter(function(m){return m.label===label}).length;
-    formMarkDraft.push({type:"mark",label:label,x:4,y:Math.min(90,base+same*9)});
+    formMarkDraft.push({type:"mark",label:t,x:markInput.x,y:markInput.y,size:36,color:"red"});
+    formMarkSel=formMarkDraft.length-1;
   }
-  formMarkSel=formMarkDraft.length-1;formDirty=true;render();
-  toast("표시를 끌어서 위치를 옮길 수 있어요");
+  markInput=null;formDirty=true;render();
+  toast("표시를 끌어서 옮기고, 크기·색깔도 바꿀 수 있어요");
 }
+function editMarkText(){
+  var m=formMarkDraft&&formMarkDraft[formMarkSel];if(!m||!canEdit())return;
+  markInput={x:m.type==="repeat"?Math.min(96,m.x+(m.w||70)/2):m.x,y:m.y,text:m.type==="repeat"?"점선 x2":(m.label||""),editIdx:formMarkSel};
+  render();var el=document.getElementById("markText");if(el){el.focus();el.select()}
+}
+function stepMarkSize(d){
+  var m=formMarkDraft&&formMarkDraft[formMarkSel];if(!m||!canEdit())return;
+  m.size=Math.max(18,Math.min(72,markSize(m)+d));formDirty=true;render();
+}
+function setMarkColor(c){
+  var m=formMarkDraft&&formMarkDraft[formMarkSel];if(!m||!canEdit()||!MARK_COLORS[c])return;
+  m.color=c;formDirty=true;render();
+}
+function closeMarkSel(){formMarkSel=-1;render()}
 function delMark(){
   if(formMarkSel<0||!formMarkDraft[formMarkSel]){toast("지울 표시를 먼저 눌러 주세요");return}
   formMarkDraft.splice(formMarkSel,1);formMarkSel=-1;formDirty=true;render();
 }
+/* 가상 포인터: 손가락보다 위에 십자선 포인터를 보여주고, 떼면 그 자리에 입력 */
 var markDrag=null;
+function pointerPos(ev,rect){
+  var fx=(ev.clientX-rect.left)/rect.width*100, fy=(ev.clientY-rect.top)/rect.height*100;
+  var offY=72/rect.height*100;
+  return {fx:fx,fy:fy,
+    x:Math.round(Math.max(2,Math.min(98,fx))*10)/10,
+    y:Math.round(Math.max(3,Math.min(97,fy-offY))*10)/10};
+}
+function showVPointer(photo,pos,label){
+  var vp=document.getElementById("vPointer"), guide=document.getElementById("vGuide");
+  if(!vp){
+    guide=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    guide.id="vGuide";guide.setAttribute("class","vguide");guide.setAttribute("viewBox","0 0 100 100");guide.setAttribute("preserveAspectRatio","none");
+    guide.innerHTML='<line id="vLine" stroke="#d92d20" stroke-width="0.7" stroke-dasharray="2 1.6"/><circle id="vFinger" r="1.8" fill="rgba(217,45,32,.35)" stroke="#d92d20" stroke-width="0.6"/>';
+    photo.appendChild(guide);
+    vp=document.createElement("div");vp.id="vPointer";vp.className="vpointer";
+    vp.innerHTML='<span class="tag"></span><span class="ring"></span><span class="dot"></span>';
+    photo.appendChild(vp);
+  }
+  vp.style.display="block";vp.style.left=pos.x+"%";vp.style.top=pos.y+"%";
+  vp.querySelector(".tag").textContent=label||"여기에 입력";
+  guide.style.display="block";
+  var line=guide.querySelector("#vLine"), fing=guide.querySelector("#vFinger");
+  line.setAttribute("x1",pos.fx);line.setAttribute("y1",pos.fy);
+  line.setAttribute("x2",pos.x);line.setAttribute("y2",pos.y);
+  fing.setAttribute("cx",pos.fx);fing.setAttribute("cy",pos.fy);
+}
+function hideVPointer(){
+  var vp=document.getElementById("vPointer"), guide=document.getElementById("vGuide");
+  if(vp)vp.style.display="none";
+  if(guide)guide.style.display="none";
+}
+function photoDown(ev){
+  if(!canEdit()||markInput)return;
+  var photo=document.getElementById("formPhoto");if(!photo)return;
+  ev.preventDefault();
+  var rect=photo.getBoundingClientRect();
+  var pos=pointerPos(ev,rect);
+  markDrag={kind:"place",rect:rect,pos:pos,moved:false};
+  showVPointer(photo,pos,"여기에 입력");
+}
 function markDown(ev,idx){
-  if(!canEdit())return;
+  if(!canEdit()||markInput)return;
   ev.preventDefault();ev.stopPropagation();
   formMarkSel=idx;
-  var photo=document.getElementById("formPhoto");
-  if(!photo)return;
-  markDrag={idx:idx,rect:photo.getBoundingClientRect(),el:ev.currentTarget,moved:false};
+  var photo=document.getElementById("formPhoto");if(!photo)return;
+  var rect=photo.getBoundingClientRect();
+  var pos=pointerPos(ev,rect);
+  markDrag={kind:"mark",idx:idx,rect:rect,pos:pos,el:ev.currentTarget,moved:false,
+    startX:formMarkDraft[idx]?formMarkDraft[idx].x:pos.x,startY:formMarkDraft[idx]?formMarkDraft[idx].y:pos.y};
+  showVPointer(photo,pos,"여기로 이동");
 }
 document.addEventListener("pointermove",function(ev){
   if(!markDrag)return;
-  var m=formMarkDraft[markDrag.idx];if(!m)return;
-  var r=markDrag.rect;
-  var x=(ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
-  var maxX=m.type==="repeat"?Math.max(0,100-(m.w||70)):96;
-  m.x=Math.round(Math.max(m.type==="repeat"?0:2,Math.min(maxX,x))*10)/10;
-  m.y=Math.round(Math.max(4,Math.min(96,y))*10)/10;
-  markDrag.moved=true;
-  if(markDrag.el){markDrag.el.style.left=m.x+"%";markDrag.el.style.top=m.y+"%"}
-});
-document.addEventListener("pointerup",function(){
+  ev.preventDefault();
+  var photo=document.getElementById("formPhoto");if(!photo)return;
+  var pos=pointerPos(ev,markDrag.rect);
+  markDrag.pos=pos;markDrag.moved=true;
+  if(markDrag.kind==="mark"){
+    var m=formMarkDraft[markDrag.idx];if(!m)return;
+    if(m.type==="repeat"){
+      m.x=Math.round(Math.max(0,Math.min(100-(m.w||70),pos.x-(m.w||70)/2))*10)/10;
+    }else m.x=pos.x;
+    m.y=pos.y;
+    if(markDrag.el){markDrag.el.style.left=m.x+"%";markDrag.el.style.top=m.y+"%"}
+    showVPointer(photo,pos,"여기로 이동");
+  }else{
+    showVPointer(photo,pos,"여기에 입력");
+  }
+},{passive:false});
+function endMarkDrag(cancelled){
   if(!markDrag)return;
-  if(markDrag.moved)formDirty=true;
-  markDrag=null;render();
-});
+  var d=markDrag;markDrag=null;hideVPointer();
+  if(cancelled){render();return}
+  if(d.kind==="place"){
+    formMarkSel=-1;
+    markInput={x:d.pos.x,y:d.pos.y,text:"",editIdx:-1};
+    render();
+    var el=document.getElementById("markText");if(el)el.focus();
+  }else{
+    if(d.moved)formDirty=true;
+    render();
+  }
+}
+document.addEventListener("pointerup",function(){endMarkDrag(false)});
+document.addEventListener("pointercancel",function(){endMarkDrag(true)});
 function saveForm(){
   if(!canEdit())return;
   cleanDraft();
