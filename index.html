@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-29">
+<meta name="app-version" content="2026-12-23-30">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -203,6 +203,37 @@ nav button:active,nav button:focus-visible{animation:none}
 @media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:none;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:1 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
 
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
+
+/* 송폼: 악보 목록 → 악보 사진 + 구간 버튼, 한 화면 */
+body.form-mode header{display:none}
+main.form-main{overflow:hidden;padding:2px}
+.form-screen{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.form-head{flex:none;display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.97);border:2px solid #cfe0ba;border-radius:22px;padding:9px 14px}
+.form-head h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(23px,3.2dvh,29px);line-height:1.2;margin:0;color:#2c5a38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form-head .sub{font-size:16px;color:#4a6b4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;padding:2px}
+.form-song{flex:none;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fffef8;border:2px solid #b9d2a8;border-radius:20px;padding:12px 14px;box-shadow:0 4px 12px rgba(90,120,80,.14)}
+.form-song .grow{flex:1;min-width:0}
+.form-song .title{display:block;font-weight:900;font-size:clamp(22px,3dvh,27px);line-height:1.25;color:#23452c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form-song .sub{display:block;font-size:17px;line-height:1.35;color:#4f6b47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form-song .key{flex:none;background:#f2c14e;color:#5a4300;border-radius:999px;padding:5px 13px;font-weight:900;font-size:19px}
+.form-photo{flex:1 1 0;min-height:0;position:relative;background:#fff;border:2px solid #cfe0ba;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.form-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.form-photo .noimg{font-size:21px;color:#4f6b47;text-align:center;padding:20px}
+.form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%}
+.form-ver button{font-size:17px;padding:5px 12px;border-radius:999px;background:rgba(232,240,220,.94);color:#3c6b42;box-shadow:none;border:2px solid #b9d2a8}
+.form-ver button.on{background:#3d9150;color:#fff;border-color:#3d9150}
+.form-seq{flex:none;background:rgba(255,253,246,.97);border:2px solid #cfe0ba;border-radius:18px;padding:7px 10px;min-height:52px;max-height:104px;overflow-y:auto}
+.form-seq .empty{padding:4px;font-size:18px}
+.form-chip{display:inline-flex;align-items:center;background:#dcecc9;color:#23452c;border:2px solid #a9c98f;border-radius:999px;padding:4px 11px;margin:2px;font-size:19px;font-weight:900;box-shadow:none}
+.form-chip.on{background:#3d9150;color:#fff;border-color:#2c5a38}
+.form-arrow{color:#7ba877;font-weight:900}
+.form-parts{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.form-parts button{font-size:clamp(20px,2.8dvh,24px);padding:10px 4px;border-radius:16px;background:linear-gradient(180deg,#fffdf4,#e8f0dc);color:#2c5a38;border:2px solid #a9c98f}
+.form-tools{flex:none;display:flex;gap:7px}
+.form-tools button{flex:1;font-size:19px;padding:9px 4px;border-radius:15px}
+.form-tools .save{flex:1.6}
+@media (max-height:720px){.form-screen{gap:6px}.form-head{padding:7px 12px}.form-song{padding:9px 12px}.form-parts button{padding:8px 3px}.form-tools button{padding:8px 3px;font-size:18px}.form-seq{min-height:46px}}
 </style>
 </head>
 <body>
@@ -248,6 +279,7 @@ var LS_KEY="agborang-narang-v1";
 var state={songs:[],contis:[],leaders:[]};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.songs))state=p;}}catch(e){}
 var view="home", selSong=null, selConti=null, worshipIdx=0, pendingImg="";
+var formSongId=null, formDraft=null, formSelIdx=-1, formVerIdx=0, formDirty=false;
 var draftTitle="", draftKey="G", draftVerKey="G";
 if(!Array.isArray(state.leaders))state.leaders=[];
 var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
@@ -286,7 +318,7 @@ function ensureLeaders(extra){
 }
 
 var KEYS=["C","C#","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
-var PARTS=["인트로","벌스","프리코러스","코러스","브릿지","간주","아웃트로"];
+var PARTS=["전주","절","후렴","브릿지","간주","후주"];
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function song(id){return state.songs.find(function(s){return s.id===id})}
@@ -342,7 +374,7 @@ function shrinkImage(file,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><span class="nav-ring" aria-hidden="true"></span><img src="'+n[1]+'?v=2026-12-23-22" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":(n[0]==="form"?"goFormList()":"go('"+n[0]+"')"))+'"><span class="nav-ring" aria-hidden="true"></span><img src="'+n[1]+'?v=2026-12-23-22" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -355,7 +387,7 @@ function recentUse(songId){
 function render(){
   renderNav();
   var m=document.getElementById("main");
-  m.className=(view==="home")?"home-main":(view==="leaderPw"?"pw-main":(view==="leaderHome"?"leader-home-main":""));document.body.classList.toggle("home-mode",view==="home");document.body.classList.toggle("leader-mode",view==="leaders");document.body.classList.toggle("pw-mode",view==="leaderPw");document.body.classList.toggle("leader-home-mode",view==="leaderHome");
+  m.className=(view==="home")?"home-main":(view==="leaderPw"?"pw-main":(view==="leaderHome"?"leader-home-main":(view==="form"?"form-main":"")));document.body.classList.toggle("home-mode",view==="home");document.body.classList.toggle("leader-mode",view==="leaders");document.body.classList.toggle("pw-mode",view==="leaderPw");document.body.classList.toggle("leader-home-mode",view==="leaderHome");document.body.classList.toggle("form-mode",view==="form");
   if(view==="home")m.innerHTML=vHome();
   else if(view==="leaders")m.innerHTML=vLeaders();
   else if(view==="leaderPw")m.innerHTML=vLeaderPw();
@@ -369,7 +401,7 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-22" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":(n[0]==="form"?"goFormList()":"go('"+n[0]+"')"))+'"><img src="'+n[1]+'?v=2026-12-23-22" alt=""></button>';
   }).join("");
   return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-22" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
@@ -382,7 +414,7 @@ function vMember(){
   var h='<div class="card"><h2>🎤 찬양 팀원</h2><div class="big">콘티와 악보를 볼 수 있어요.</div></div>';
   if(last){
     h+='<div class="card"><h2>📋 최근 콘티 · '+esc(last.date)+'</h2><div class="big">'+esc(last.leader||"인도자 미정")+' 인도</div>'
-      +last.items.map(function(i,idx){var s=song(i.songId);return '<div class="item"><span class="chip">'+(idx+1)+'</span><div class="grow"><div class="title">'+esc(s?s.title:"(삭제된 곡)")+'</div><div class="sub">'+esc(i.key)+' 키'+(s&&s.form.length?" · "+s.form.map(function(f){return f.part+(f.repeat>1?"×"+f.repeat:"")}).join("→"):"")+'</div></div></div>'}).join("")
+      +last.items.map(function(i,idx){var s=song(i.songId);return '<div class="item"><span class="chip">'+(idx+1)+'</span><div class="grow"><div class="title">'+esc(s?s.title:"(삭제된 곡)")+'</div><div class="sub">'+esc(i.key)+' 키'+(itemForm(i,s).length?" · "+formText(itemForm(i,s)):"")+'</div></div></div>'}).join("")
       +'<button class="btn-gold" style="width:100%" onclick="openWorship(\''+last.id+'\')">🎤 예배 모드로 악보 보기</button></div>';
   }else h+='<div class="card"><div class="empty">아직 콘티가 없어요</div></div>';
   h+='<div class="card"><h2>🎼 악보 보기 ('+state.songs.length+'곡)</h2>'
@@ -462,7 +494,7 @@ function vLeaderHome(){
     +'<div class="lh-grid">'
     +'<button type="button" class="lh-btn" onclick="selSong=null;go(\'songs\')"><span class="neon-ring"></span><span class="ico">🎼</span><span class="t">악보 올리기</span><span class="d">새 악보를 추가해요</span></button>'
     +'<button type="button" class="lh-btn green" onclick="selSong=null;go(\'songs\')"><span class="neon-ring"></span><span class="ico">✏️</span><span class="t">악보 수정하기</span><span class="d">악보를 확인하고 편집해요</span></button>'
-    +'<button type="button" class="lh-btn" onclick="go(\'form\')"><span class="neon-ring"></span><span class="ico">🧩</span><span class="t">송폼 만들기</span><span class="d">코드와 구조를 잡아요</span></button>'
+    +'<button type="button" class="lh-btn" onclick="goFormList()"><span class="neon-ring"></span><span class="ico">🧩</span><span class="t">송폼 만들기</span><span class="d">코드와 구조를 잡아요</span></button>'
     +'<button type="button" class="lh-btn cream" onclick="newConti()"><span class="neon-ring"></span><span class="ico">📋</span><span class="t">콘티 작성</span><span class="d">예배 순서표를 만들어요</span></button>'
     +'</div>'
     +'<div class="lh-strip" tabindex="0"><span>♪ 오늘도 은혜로운 예배를 위해 ♡</span></div>'
@@ -511,9 +543,11 @@ function vSongDetail(){
     +'<label>키</label><select id="verKey" onchange="draftVerKey=this.value">'+keyOptions(draftVerKey)+'</select>'
     +'<button class="btn-purple" style="width:100%" onclick="addVersion()">➕ 키 악보 저장하기</button>':"")+'</div>';
   h+='<div class="card"><h2>🧩 송폼</h2>'+formHtml(s)
-    +(canEdit()?'<button class="btn-soft" style="width:100%" onclick="go(\'form\')">🧩 송폼 만들러 가기</button>':"")+'</div>';
+    +(canEdit()?'<button class="btn-soft" style="width:100%" onclick="openFormEditor(selSong)">🧩 송폼 만들러 가기</button>':"")+'</div>';
   return h;
 }
+function formText(form){return (form||[]).map(function(f){return f.part+(f.repeat>1?"×"+f.repeat:"")}).join("→")}
+function itemForm(i,s){return (i&&Array.isArray(i.form)&&i.form.length)?i.form:(s?s.form:[])}
 function formHtml(s){
   if(!s.form.length)return '<div class="empty">아직 송폼이 없어요</div>';
   return '<div class="big">'+s.form.map(function(f){return '<span class="chip purple">'+esc(f.part)+(f.repeat>1?" ×"+f.repeat:"")+'</span>'}).join(" → ")+'</div>';
@@ -529,34 +563,69 @@ function addVersion(){
   s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
 }
 function delVersion(vid){var s=song(selSong);s.versions=s.versions.filter(function(v){return v.id!==vid});save();render()}
-function vForm(){
-  if(!state.songs.length)return '<div class="card"><h2>🧩 송폼</h2><div class="empty">먼저 악보함에 곡을 올려 주세요 🎼</div><button class="btn-gold" style="width:100%" onclick="go(\'songs\')">🎼 악보 올리기</button></div>';
-  var s=song(selSong)||state.songs[0];selSong=s.id;
-  if(!canEdit()){
-    return '<div class="card"><h2>🧩 송폼 보기</h2><label>곡 고르기</label><select onchange="selSong=this.value;render()">'
-    +state.songs.map(function(x){return '<option value="'+x.id+'" '+(x.id===s.id?"selected":"")+'>'+esc(x.title)+'</option>'}).join("")+'</select>'
-    +formHtml(s)+'<p class="small">팀원은 송폼을 볼 수 있어요.</p></div>';
-  }
-  var h='<div class="card"><h2>🧩 송폼 만들기</h2><label>곡 고르기</label><select onchange="selSong=this.value;render()">'
-    +state.songs.map(function(x){return '<option value="'+x.id+'" '+(x.id===s.id?"selected":"")+'>'+esc(x.title)+'</option>'}).join("")+'</select>'
-    +formHtml(s)
-    +s.form.map(function(f,idx){
-      return '<div class="item"><span class="chip">'+(idx+1)+'</span><div class="grow"><div class="title">'+esc(f.part)+' ×'+f.repeat+'</div></div>'
-        +'<button class="btn-soft" onclick="moveForm('+idx+',-1)">↑</button><button class="btn-soft" onclick="moveForm('+idx+',1)">↓</button><button class="btn-red" onclick="delForm('+idx+')">삭제</button></div>';
-    }).join("")
-    +'<label>구간 추가 (눌러서 넣기)</label><div class="row" style="flex-wrap:wrap">'
-    +PARTS.map(function(p){return '<button class="btn-soft" style="flex:1 1 30%" onclick="addForm(\''+p+'\')">'+p+'</button>'}).join("")+'</div>'
-    +'<p class="small">구간을 누르면 바로 저장돼요.</p>'
-    +s.form.map(function(f,idx){
-      return '<div class="item"><div class="grow">'+esc(f.part)+' 반복</div><button class="btn-soft" onclick="repForm('+idx+',-1)">－</button><b style="font-size:22px">'+f.repeat+'</b><button class="btn-soft" onclick="repForm('+idx+',1)">＋</button></div>';
-    }).join("")
-    +'<button class="btn-gold" style="width:100%" onclick="save();toast(\'💾 송폼을 저장했어요\')">💾 저장하기</button></div>';
-  return h;
+function goFormList(){formSongId=null;formDraft=null;formSelIdx=-1;formDirty=false;go("form")}
+function openFormEditor(id){
+  var s=song(id);if(!s)return;
+  formSongId=id;selSong=id;
+  formDraft=JSON.parse(JSON.stringify(s.form||[]));
+  formSelIdx=formDraft.length?formDraft.length-1:-1;formDirty=false;
+  var vi=s.versions.findIndex(function(v){return v.img});formVerIdx=vi>=0?vi:0;
+  go("form");
 }
-function addForm(part){var s=song(selSong);s.form.push({part:part,repeat:1});save();render()}
-function delForm(idx){song(selSong).form.splice(idx,1);save();render()}
-function repForm(idx,d){var f=song(selSong).form[idx];f.repeat=Math.max(1,Math.min(9,f.repeat+d));save();render()}
-function moveForm(idx,d){var a=song(selSong).form,j=idx+d;if(j<0||j>=a.length)return;var t=a[idx];a[idx]=a[j];a[j]=t;save();render()}
+function vForm(){
+  if(!state.songs.length)return '<div class="form-screen"><div class="form-head"><h2>🧩 송폼</h2></div><div class="card"><div class="empty">먼저 악보함에 곡을 올려 주세요 🎼</div><button class="btn-gold" style="width:100%" onclick="go(\'songs\')">🎼 악보 올리기</button></div></div>';
+  if(!formSongId||!song(formSongId)){
+    return '<div class="form-screen"><div class="form-head"><h2>🧩 송폼</h2><div class="sub">악보를 선택해 주세요</div></div>'
+      +'<div class="form-list">'+state.songs.map(function(s){
+        var keys=s.versions.map(function(v){return v.key}).join(" · ");
+        return '<button type="button" class="form-song" onclick="openFormEditor(\''+s.id+'\')"><span style="font-size:30px">🎵</span><span class="grow"><span class="title">'+esc(s.title)+'</span><span class="sub">'+(s.form&&s.form.length?"송폼: "+esc(formText(s.form)):"아직 송폼이 없어요")+'</span></span><span class="key">'+esc(keys)+' 키</span><span style="font-size:26px">›</span></button>';
+      }).join("")+'</div></div>';
+  }
+  var s=song(formSongId);
+  if(!formDraft)formDraft=JSON.parse(JSON.stringify(s.form||[]));
+  var ver=s.versions[formVerIdx]||s.versions[0]||{};
+  var seq=formDraft.length?formDraft.map(function(f,idx){
+      return (idx?'<span class="form-arrow">→</span>':"")+'<button type="button" class="form-chip'+(idx===formSelIdx?" on":"")+'" onclick="formSelIdx='+idx+';render()">'+esc(f.part)+(f.repeat>1?" ×"+f.repeat:"")+'</button>';
+    }).join(""):'<div class="empty">아래 구간 버튼을 눌러 송폼을 기록해 주세요</div>';
+  var h='<div class="form-screen">'
+    +'<div class="form-head"><button class="btn-soft" style="flex:none;font-size:18px;padding:7px 13px" onclick="backFormList()">악보 목록</button><div style="min-width:0"><h2>'+esc(s.title)+'</h2><div class="sub">'+esc(s.versions.map(function(v){return v.key}).join(" · "))+' 키'+(formDirty?" · 저장 전이에요":"")+'</div></div></div>'
+    +'<div class="form-photo">'+(ver.img?'<img src="'+ver.img+'" alt="악보">':'<div class="noimg">🎼<br>악보 사진이 없어요</div>')
+    +(s.versions.length>1?'<div class="form-ver">'+s.versions.map(function(v,idx){return '<button type="button" class="'+(idx===formVerIdx?"on":"")+'" onclick="formVerIdx='+idx+';render()">'+esc(v.key)+' 키</button>'}).join("")+'</div>':"")
+    +'</div>'
+    +'<div class="form-seq">'+seq+'</div>';
+  if(canEdit()){
+    h+='<div class="form-parts">'+PARTS.map(function(p){return '<button type="button" onclick="addForm(\''+p+'\')">'+p+'</button>'}).join("")+'</div>'
+      +'<div class="form-tools"><button class="btn-soft" onclick="moveForm(-1)">↑ 위로</button><button class="btn-soft" onclick="moveForm(1)">↓ 아래로</button><button class="btn-red" onclick="delForm()">🗑 지우기</button><button class="btn-gold save" onclick="saveForm()">💾 저장하기</button></div>';
+  }else{
+    h+='<div class="form-head"><div class="sub">팀원은 송폼을 볼 수 있어요.</div></div>';
+  }
+  return h+'</div>';
+}
+function backFormList(){
+  if(formDirty&&!confirm("저장하지 않은 송폼이 있어요. 목록으로 갈까요?"))return;
+  goFormList();
+}
+function addForm(part){
+  if(!formDraft)formDraft=[];
+  var last=formDraft[formDraft.length-1];
+  if(last&&last.part===part&&formSelIdx===formDraft.length-1){last.repeat=Math.min(9,(last.repeat||1)+1)}
+  else{formDraft.push({part:part,repeat:1});formSelIdx=formDraft.length-1}
+  formDirty=true;render();
+}
+function delForm(){
+  if(!formDraft||formSelIdx<0||formSelIdx>=formDraft.length){toast("지울 구간을 먼저 눌러 주세요");return}
+  formDraft.splice(formSelIdx,1);
+  formSelIdx=Math.min(formSelIdx,formDraft.length-1);formDirty=true;render();
+}
+function moveForm(d){
+  if(!formDraft||formSelIdx<0){toast("옮길 구간을 먼저 눌러 주세요");return}
+  var j=formSelIdx+d;if(j<0||j>=formDraft.length)return;
+  var t=formDraft[formSelIdx];formDraft[formSelIdx]=formDraft[j];formDraft[j]=t;formSelIdx=j;formDirty=true;render();
+}
+function saveForm(){
+  var s=song(formSongId);if(!s)return;
+  s.form=JSON.parse(JSON.stringify(formDraft||[]));formDirty=false;save();render();toast("💾 송폼을 저장했어요");
+}
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function newConti(){
   if(!canEdit()){toast("인도자 입장 후 만들 수 있어요");go("leaders");return}
@@ -585,12 +654,12 @@ function vContiDetail(){
     +c.items.map(function(i,idx){
       var s=song(i.songId),used=s?recentUse(s.id):"";
       var warn=used&&used!==c.date&&((new Date(c.date)-new Date(used))/86400000<28)?'<div class="warn">⚠️ 최근 '+used+'에 부른 곡이에요</div>':"";
-      return warn+'<div class="item"><span class="chip">'+(idx+1)+'</span><div class="grow"><div class="title">'+esc(s?s.title:"(삭제된 곡)")+'</div><div class="sub">'+esc(i.key)+' 키'+(s&&s.form.length?" · "+s.form.map(function(f){return f.part+(f.repeat>1?"×"+f.repeat:"")}).join("→"):"")+'</div></div>'
+      return warn+'<div class="item"><span class="chip">'+(idx+1)+'</span><div class="grow"><div class="title">'+esc(s?s.title:"(삭제된 곡)")+'</div><div class="sub">'+esc(i.key)+' 키'+(itemForm(i,s).length?" · "+formText(itemForm(i,s)):"")+'</div></div>'
         +(canEdit()?'<button class="btn-soft" onclick="moveItem('+idx+',-1)">↑</button><button class="btn-soft" onclick="moveItem('+idx+',1)">↓</button><button class="btn-red" onclick="delItem('+idx+')">삭제</button>':"")+'</div>';
     }).join("")
     +(!canEdit()?"":state.songs.length
-      ? '<label>곡 넣기</label><select id="addSongSel">'+state.songs.map(function(s){return '<option value="'+s.id+'">'+esc(s.title)+' ('+s.versions.map(function(v){return v.key}).join("/")+'키)</option>'}).join("")+'</select>'
-        +'<label>키</label><select id="addKeySel">'+keyOptions("G")+'</select>'
+      ? '<label>곡 넣기</label><select id="addSongSel" onchange="contiSongPreview()">'+state.songs.map(function(s){return '<option value="'+s.id+'">'+esc(s.title)+' ('+s.versions.map(function(v){return v.key}).join("/")+'키)</option>'}).join("")+'</select>'
+        +'<div id="addFormPreview" class="small" style="margin:2px 0 6px"></div><label>키</label><select id="addKeySel">'+keyOptions("G")+'</select>'
         +'<button class="btn-purple" style="width:100%" onclick="addItem()">➕ 콘티에 넣기</button>'
       : '<div class="empty">악보함에 곡이 먼저 필요해요</div><button class="btn-gold" style="width:100%" onclick="go(\'songs\')">🎼 악보 올리기</button>')
     +'</div>';
@@ -599,9 +668,18 @@ function vContiDetail(){
 }
 function saveContiMeta(){var c=conti();c.date=document.getElementById("cDate").value||c.date;c.leader=document.getElementById("cLeader").value.trim();save();render();toast("💾 콘티를 저장했어요")}
 function delConti(){if(!confirm("이 콘티를 삭제할까요?"))return;state.contis=state.contis.filter(function(c){return c.id!==selConti});selConti=null;save();render()}
+function contiSongPreview(){
+  var sel=document.getElementById("addSongSel"),box=document.getElementById("addFormPreview");
+  if(!sel||!box)return;
+  var s=song(sel.value);
+  box.textContent=s&&s.form&&s.form.length?("🧩 송폼 불러오기: "+formText(s.form)):"🧩 이 곡은 아직 송폼이 없어요";
+  var keySel=document.getElementById("addKeySel");
+  if(s&&keySel&&s.versions.length)keySel.value=s.versions[0].key;
+}
 function addItem(){
   var c=conti(),sid=document.getElementById("addSongSel").value,key=document.getElementById("addKeySel").value;
-  c.items.push({songId:sid,key:key});save();render();toast("곡을 넣었어요");
+  var s=song(sid);
+  c.items.push({songId:sid,key:key,form:JSON.parse(JSON.stringify((s&&s.form)||[]))});save();render();toast("곡을 넣었어요");
 }
 function delItem(idx){conti().items.splice(idx,1);save();render()}
 function moveItem(idx,d){var a=conti().items,j=idx+d;if(j<0||j>=a.length)return;var t=a[idx];a[idx]=a[j];a[j]=t;save();render()}
@@ -610,7 +688,7 @@ function contiText(c){
   c.items.forEach(function(i,idx){
     var s=song(i.songId);
     lines.push((idx+1)+". "+(s?s.title:"(삭제된 곡)")+" ("+i.key+"키)");
-    if(s&&s.form.length)lines.push("   송폼: "+s.form.map(function(f){return f.part+(f.repeat>1?"×"+f.repeat:"")}).join(" → "));
+    if(itemForm(i,s).length)lines.push("   송폼: "+formText(itemForm(i,s)).split("→").join(" → "));
   });
   return lines.join("\n");
 }
@@ -651,7 +729,7 @@ function drawWorship(){
   var ver=s?s.versions.find(function(v){return v.key===i.key})||s.versions[0]:null;
   document.getElementById("worship").innerHTML=
     '<h2>'+(worshipIdx+1)+' / '+c.items.length+' · '+esc(s?s.title:"")+' ('+esc(i.key)+'키)</h2>'
-    +(s&&s.form.length?'<div style="text-align:center">'+s.form.map(function(f){return '<span class="chip">'+esc(f.part)+(f.repeat>1?" ×"+f.repeat:"")+'</span>'}).join(" → ")+'</div>':"")
+    +(itemForm(i,s).length?'<div style="text-align:center">'+itemForm(i,s).map(function(f){return '<span class="chip">'+esc(f.part)+(f.repeat>1?" ×"+f.repeat:"")+'</span>'}).join(" → ")+'</div>':"")
     +'<div class="imgwrap">'+(ver&&ver.img?'<img src="'+ver.img+'">':'<div class="noimg">🎼<br>이 키 악보 사진이 없어요</div>')+'</div>'
     +'<div class="row"><button class="btn-soft" onclick="worshipMove(-1)">이전 곡</button><button class="btn-gold" onclick="worshipMove(1)">다음 곡 →</button><button class="btn-red" onclick="closeWorship()">닫기</button></div>';
 }
