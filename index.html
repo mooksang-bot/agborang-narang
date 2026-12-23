@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-35">
+<meta name="app-version" content="2026-12-23-36">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -1251,6 +1251,51 @@ function closeWorship(){document.getElementById("worship").classList.remove("ope
   document.addEventListener("pointerdown",pick,true);
   document.addEventListener("click",pick,true);
   document.addEventListener("focusin",pick,true);
+})();
+
+/* 타이핑할 때마다 학교종이 땡땡땡 멜로디 한 음씩 (종소리) */
+(function(){
+  /* 솔 라 솔 라 솔 솔 미 / 솔 솔 미 미 레 / 솔 라 솔 라 솔 솔 미 / 솔 솔 미 레 도 */
+  var NOTES=[783.99,880.00,783.99,880.00,783.99,783.99,659.25,
+             783.99,783.99,659.25,659.25,587.33,
+             783.99,880.00,783.99,880.00,783.99,783.99,659.25,
+             783.99,783.99,659.25,587.33,523.25];
+  var idx=0,ctx=null,master=null,voices=[];
+  function ensureCtx(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      ctx=new AC();
+      master=ctx.createGain();master.gain.value=0.12;master.connect(ctx.destination);
+    }
+    if(ctx.state==="suspended")ctx.resume();
+    return true;
+  }
+  function bell(freq){
+    if(!ensureCtx())return;
+    var t=ctx.currentTime;
+    /* 빠르게 타이핑해도 겹쳐 깨지지 않게 동시 울림 수 제한 */
+    voices=voices.filter(function(v){return v.until>t});
+    if(voices.length>=6){var old=voices.shift();try{old.gain.gain.cancelScheduledValues(t);old.gain.gain.setTargetAtTime(0,t,0.02)}catch(e){}}
+    var g=ctx.createGain();g.connect(master);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(1,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
+    [[1,1],[2,0.35],[2.99,0.12]].forEach(function(p){
+      var o=ctx.createOscillator();o.type="sine";o.frequency.value=freq*p[0];
+      var og=ctx.createGain();og.gain.value=p[1];
+      o.connect(og);og.connect(g);o.start(t);o.stop(t+0.75);
+    });
+    voices.push({gain:g,until:t+0.75});
+  }
+  document.addEventListener("input",function(e){
+    var el=e.target;
+    if(!el||(el.tagName!=="INPUT"&&el.tagName!=="TEXTAREA"))return;
+    var type=(el.getAttribute("type")||"text").toLowerCase();
+    if(["checkbox","radio","file","range","color","button","submit","reset","hidden"].indexOf(type)>=0)return;
+    if(!e.inputType)return; /* 실제 타이핑·지우기·붙여넣기만 */
+    bell(NOTES[idx%NOTES.length]);idx++;
+  },true);
 })();
 
 ensureLeaders();
