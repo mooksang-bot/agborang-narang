@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-4">
+<meta name="app-version" content="2026-12-23-5">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-4">
-<link rel="icon" href="icon-192.png?v=2026-12-23-4" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-4" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-4">
+<link rel="manifest" href="manifest.json?v=2026-12-23-5">
+<link rel="icon" href="icon-192.png?v=2026-12-23-5" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-5" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-5">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,9 +28,14 @@ body.home-mode #app{padding:0;max-width:none}
 body.home-mode header,body.home-mode nav{display:none}
 .home-stage{position:relative;margin:auto;width:min(100vw,calc(100dvh * 1088 / 2320));height:min(100dvh,calc(100vw * 2320 / 1088));flex:none}
 .home-stage>img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hotspot{position:absolute;background:transparent;border:0;box-shadow:none;padding:0;border-radius:999px;cursor:pointer}
-.hotspot:active{transform:none;box-shadow:inset 0 0 0 999px rgba(255,255,255,.20)}
+.hotspot{position:absolute;background:transparent;border:0;box-shadow:none;padding:0;border-radius:999px;cursor:pointer;transition:box-shadow .18s ease,background .18s ease;outline:none;-webkit-tap-highlight-color:transparent}
+.hotspot:hover,.hotspot:focus-visible,.hotspot:active{transform:none;background:radial-gradient(ellipse at center,rgba(190,255,170,.20),rgba(120,255,190,.05) 70%,transparent);box-shadow:inset 0 0 0 3px rgba(220,255,210,.95),inset 0 0 22px rgba(140,255,170,.75),0 0 14px rgba(140,255,170,.95),0 0 34px rgba(70,230,140,.75),0 0 58px rgba(70,230,140,.45)}
+.hotspot.leader-hot:hover,.hotspot.leader-hot:focus-visible,.hotspot.leader-hot:active{background:radial-gradient(ellipse at center,rgba(210,255,190,.22),rgba(120,255,190,.06) 70%,transparent);box-shadow:inset 0 0 0 3px #eaffd8,inset 0 0 24px rgba(170,255,150,.85),0 0 16px rgba(170,255,150,1),0 0 38px rgba(80,240,150,.85),0 0 64px rgba(80,240,150,.5)}
+.hotspot.member-hot:hover,.hotspot.member-hot:focus-visible,.hotspot.member-hot:active{background:radial-gradient(ellipse at center,rgba(255,240,180,.24),rgba(255,215,110,.06) 70%,transparent);box-shadow:inset 0 0 0 3px #fff3c4,inset 0 0 24px rgba(255,220,120,.85),0 0 16px rgba(255,220,120,1),0 0 38px rgba(255,190,70,.8),0 0 64px rgba(255,190,70,.45)}
 .hotspot.nav-hot{border-radius:20px}
+.hotspot.nav-hot::before{content:"";position:absolute;left:22%;top:5%;width:56%;aspect-ratio:1;border-radius:50%;box-shadow:none;transition:box-shadow .18s ease,background .18s ease;pointer-events:none}
+.hotspot.nav-hot:hover,.hotspot.nav-hot:focus-visible,.hotspot.nav-hot:active{background:transparent;box-shadow:none}
+.hotspot.nav-hot:hover::before,.hotspot.nav-hot:focus-visible::before,.hotspot.nav-hot:active::before{background:radial-gradient(circle,rgba(190,255,170,.22),rgba(120,255,190,.05) 70%,transparent);box-shadow:inset 0 0 0 3px rgba(220,255,210,.95),inset 0 0 18px rgba(140,255,170,.8),0 0 14px rgba(140,255,170,.95),0 0 32px rgba(70,230,140,.75),0 0 52px rgba(70,230,140,.45)}
 .card{background:rgba(255,253,246,.97);color:#2f4a33;border-radius:22px;padding:14px;margin:0 0 12px;box-shadow:0 6px 0 rgba(90,120,80,.25),0 12px 24px rgba(90,120,80,.18);border:3px solid #b9d2a8}
 .card h2{font-family:'Jua',sans-serif;font-size:25px;margin:0 0 8px;color:#3c6b42}
 .big{font-size:20px;line-height:1.35}
@@ -207,7 +212,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav-home.jpg","홈"],["songs","nav-songs.jpg","악보함"],["form","nav-form.jpg","송폼"],["conti","nav-conti.jpg","콘티"],["records","nav-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><img src="'+n[1]+'?v=2026-12-23-4" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><img src="'+n[1]+'?v=2026-12-23-5" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -234,9 +239,9 @@ function vHome(){
   var navHot=NAV.map(function(n,i){
     return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+(i*20)+'%;top:90.5%;width:20%;height:9.5%" onclick="go(\''+n[0]+'\')"></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-4" alt="악보랑 나랑 첫 화면">'
-    +'<button class="hotspot" aria-label="찬양 인도자 입장" style="left:6.5%;top:67.2%;width:87%;height:8.3%" onclick="go(\'leaders\')"></button>'
-    +'<button class="hotspot" aria-label="찬양 팀원 입장" style="left:6.5%;top:77%;width:87%;height:8.8%" onclick="enterMember()"></button>'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-5" alt="악보랑 나랑 첫 화면">'
+    +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:6.5%;top:67.2%;width:87%;height:8.3%" onclick="go(\'leaders\')"></button>'
+    +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:6.5%;top:77%;width:87%;height:8.8%" onclick="enterMember()"></button>'
     +navHot+'</div>';
 }
 function enterMember(){role="member";currentLeader=null;go("member")}
