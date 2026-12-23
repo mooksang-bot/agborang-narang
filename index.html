@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-33">
+<meta name="app-version" content="2026-12-23-34">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -242,14 +242,14 @@ main.form-main{overflow:hidden;padding:2px}
 .form-ver button{font-size:17px;padding:5px 12px;border-radius:999px;background:rgba(232,240,220,.94);color:#3c6b42;box-shadow:none;border:2px solid #b9d2a8}
 .form-ver button.on{background:#3d9150;color:#fff;border-color:#3d9150}
 .form-photo{touch-action:none}
-.score-mark{position:absolute;z-index:4;transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;padding:0;margin:0;border-radius:0;color:#d92d20;font-weight:900;line-height:1.15;cursor:grab;touch-action:none;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.85)}
-.score-mark.sel{background:transparent;box-shadow:none;text-decoration:underline dotted 3px currentColor;text-underline-offset:5px}.score-mark.sel:after{content:"";position:absolute;left:50%;bottom:-11px;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.score-mark{position:absolute;z-index:4;transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;padding:0;margin:0;border-radius:0;color:#d92d20;font-weight:720;line-height:1.15;cursor:grab;touch-action:none;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.score-mark.sel{background:transparent;box-shadow:none;text-decoration:underline dotted 3px currentColor;text-underline-offset:5px}
 .score-repeat{position:absolute;z-index:4;transform:translateY(-50%);height:26px;background:none;border:0;border-bottom:4px dashed #d92d20;box-shadow:none;padding:0;margin:0;border-radius:0;cursor:grab;touch-action:none}
-.score-repeat span{position:absolute;right:-4px;color:#d92d20;font-weight:900;line-height:1}
+.score-repeat span{position:absolute;right:-4px;color:#d92d20;font-weight:720;line-height:1}
 .score-mark:active,.score-mark:focus-visible{transform:translate(-50%,-50%);animation:none;box-shadow:none;background:transparent}
 .score-repeat:active,.score-repeat:focus-visible{transform:translateY(-50%);animation:none;box-shadow:none}
 .zoom-ctl button:active,.mark-ctl button:active,.mark-inline button:active{transform:none;animation:none}
-.score-repeat.sel{filter:none}.score-repeat.sel:after{content:"";position:absolute;left:50%;bottom:-8px;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.score-repeat.sel{filter:none}
 .mark-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;pointer-events:none;background:rgba(44,90,56,.88);color:#fff;font-size:16px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 .vpointer{position:absolute;z-index:9;width:54px;height:54px;transform:translate(-50%,-50%);pointer-events:none;display:none}
 .vpointer:before,.vpointer:after{content:"";position:absolute;background:#d92d20;box-shadow:0 0 6px rgba(255,255,255,.95)}
@@ -260,7 +260,7 @@ main.form-main{overflow:hidden;padding:2px}
 .vpointer .tag{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:#d92d20;color:#fff;font-size:15px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .vguide{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;display:none}
 .mark-inline{position:absolute;z-index:13;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px}
-.mark-inline input{width:104px;margin:0;padding:2px 3px;border:0;border-bottom:3px solid #d92d20;border-radius:0;background:rgba(255,255,255,.88);box-shadow:none;font-size:28px;font-weight:900;line-height:1.15;color:#d92d20;text-align:center;outline:none}
+.mark-inline input{width:104px;margin:0;padding:2px 3px;border:0;border-bottom:3px solid #d92d20;border-radius:0;background:rgba(255,255,255,.88);box-shadow:none;font-size:28px;font-weight:720;line-height:1.15;color:#d92d20;text-align:center;outline:none}
 .mark-inline input::placeholder{color:rgba(217,45,32,.45);font-size:20px}
 .mark-inline button{flex:none;width:36px;height:36px;border-radius:50%;border:0;padding:0;font-size:19px;font-weight:900;line-height:1;box-shadow:0 3px 9px rgba(35,69,44,.25)}
 .mark-inline .ok{background:#3d9150;color:#fff}.mark-inline .cancel{background:#fff;color:#666;border:1.5px solid #ccc}
