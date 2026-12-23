@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-8">
+<meta name="app-version" content="2026-12-23-9">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-8">
-<link rel="icon" href="icon-192.png?v=2026-12-23-8" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-8" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-8">
+<link rel="manifest" href="manifest.json?v=2026-12-23-9">
+<link rel="icon" href="icon-192.png?v=2026-12-23-9" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-9" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-9">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -91,6 +91,24 @@ img.score{width:100%;border-radius:16px;border:3px solid #d7e5c4;background:#fff
 .leader-card img,.leader-card .no-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #cfe0ba;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:52px;background:#eef3df}
 .leader-card .name{font-family:'Jua',sans-serif;font-size:25px;color:#2f4a33}
 .work-btn{display:block;width:100%;font-size:26px;padding:18px;margin:0 0 12px;text-align:left}
+/* 인도자 입장: 예배별 그룹, 한 화면, 검은 테두리 */
+.outline-text{text-shadow:-1px -1px 0 #10240f,1px -1px 0 #10240f,-1px 1px 0 #10240f,1px 1px 0 #10240f}
+.leader-screen{display:flex;flex-direction:column;gap:15px;height:100%;min-height:0;padding-top:4px}
+body.leader-mode header{display:none}
+.leader-head{display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.97);border:3px solid #10240f;border-radius:20px;padding:7px 12px;box-shadow:0 5px 0 rgba(60,90,55,.3)}
+.leader-head h2{font-family:'Jua',sans-serif;font-size:27px;margin:0;color:#2e6b34}
+.leader-head .sub{font-size:16px;color:#4a6b4e}
+.leader-head button{font-size:18px;padding:8px 12px;border:2px solid #10240f}
+.leader-group{position:relative;flex:1;min-height:0;background:rgba(255,253,246,.95);border:3px solid #10240f;border-radius:20px;padding:14px 10px 6px;box-shadow:0 5px 0 rgba(60,90,55,.25);display:flex;flex-direction:column}
+.leader-group .glabel{position:absolute;top:-12px;left:14px;font-family:'Jua',sans-serif;font-size:18px;color:#fff;background:linear-gradient(180deg,#6fae62,#3d7a3c);border:2px solid #10240f;border-radius:999px;padding:1px 14px;margin-bottom:4px}
+.leader-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}
+.person{background:#f2f6e6;border:3px solid #10240f;border-radius:18px;padding:5px 2px 6px;text-align:center;cursor:pointer;box-shadow:0 4px 0 rgba(60,90,55,.3);transition:box-shadow .18s ease}
+.person:hover,.person:active{box-shadow:0 0 0 3px #eaffd8,0 0 18px rgba(80,240,150,.95),0 0 36px rgba(80,240,150,.55)}
+.person img{width:min(56px,12.5vw);height:min(56px,12.5vw);border-radius:50%;object-fit:cover;border:3px solid #10240f;display:block;margin:0 auto 3px;background:#fff}
+.person .pname{font-family:'Jua',sans-serif;font-size:19px;line-height:1.1;color:#2f4a33}
+.person .pbadge{display:inline-block;background:#f2c14e;color:#5a4300;border:2px solid #10240f;border-radius:999px;padding:0 9px;font-family:'Jua',sans-serif;font-size:15px;line-height:1.25;margin-left:3px;vertical-align:2px}
+.pw-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #10240f}
+
 </style>
 </head>
 <body>
@@ -140,6 +158,39 @@ if(!Array.isArray(state.leaders))state.leaders=[];
 var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
 function leader(id){return (state.leaders||[]).find(function(l){return l.id===id})}
+var LEADER_PEOPLE=[
+ {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-9"},
+ {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-9"},
+ {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-9"},
+ {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-9"},
+ {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-9"},
+ {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-9"},
+ {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-9"},
+ {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-9"}
+];
+var LEADER_GROUPS=[
+ {label:"단장",ids:["kim-byeonggu"]},
+ {label:"수요예배",ids:["han-gyeonga"]},
+ {label:"금요예배",ids:["song-sugyeong","sin-sangmi","bak-inchan","kim-byeonggu"]},
+ {label:"주일 오전",ids:["kim-byeonggu"]},
+ {label:"주일 오후",ids:["kim-jinho","choe-eundeok","han-gyeonga","kim-seungmi"]}
+];
+/* 확정 인도자 8명을 항상 같은 id로 둡니다. 같은 사람은 예배가 달라도 같은 비밀번호를 씁니다.
+   기존에 저장된 같은 이름 인도자의 비밀번호 해시가 있으면 그대로 이어받습니다. */
+function ensureLeaders(extra){
+  if(!Array.isArray(state.leaders))state.leaders=[];
+  var pool=state.leaders.concat(extra||[]);
+  LEADER_PEOPLE.forEach(function(p){
+    var cur=state.leaders.find(function(l){return l.id===p.id});
+    if(!cur){cur={id:p.id,name:p.name,badge:p.badge,img:p.img,pwHash:""};state.leaders.push(cur)}
+    cur.name=p.name;cur.badge=p.badge;cur.img=p.img;
+    if(!cur.pwHash){
+      var old=pool.find(function(l){return l&&(l.id===p.id||l.name===p.name)&&l.pwHash});
+      if(old)cur.pwHash=old.pwHash;
+    }
+  });
+}
+
 var KEYS=["C","C#","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
 var PARTS=["인트로","벌스","프리코러스","코러스","브릿지","간주","아웃트로"];
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -162,7 +213,7 @@ function fbLoad(){
     return fetch(FB.db+"/agbo/state.json?auth="+tok).then(function(r){if(!r.ok)throw new Error("load "+r.status);return r.json()});
   }).then(function(data){
     FB.shared=true;
-    if(data&&Array.isArray(data.songs)&&(data.songs.length||data.contis.length||(data.leaders&&data.leaders.length))){var keepLeaders=state.leaders;state=data;if(!Array.isArray(state.leaders)||!state.leaders.length)state.leaders=keepLeaders||[];saveLocal();}
+    if(data&&Array.isArray(data.songs)&&(data.songs.length||data.contis.length||(data.leaders&&data.leaders.length))){var keepLeaders=state.leaders;state=data;if(!Array.isArray(state.leaders)||!state.leaders.length)state.leaders=keepLeaders||[];ensureLeaders(keepLeaders);saveLocal();}else ensureLeaders();
     setSync("☁️ 공유 저장 연결됨 · 인도자들이 함께 봐요");
     render();
   }).catch(function(){
@@ -214,7 +265,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-8" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-9" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -227,7 +278,7 @@ function recentUse(songId){
 function render(){
   renderNav();
   var m=document.getElementById("main");
-  m.className=(view==="home")?"home-main":"";document.body.classList.toggle("home-mode",view==="home");
+  m.className=(view==="home")?"home-main":"";document.body.classList.toggle("home-mode",view==="home");document.body.classList.toggle("leader-mode",view==="leaders");
   if(view==="home")m.innerHTML=vHome();
   else if(view==="leaders")m.innerHTML=vLeaders();
   else if(view==="leaderPw")m.innerHTML=vLeaderPw();
@@ -241,9 +292,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-8" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-9" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-8" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-9" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -263,20 +314,17 @@ function vMember(){
   return h;
 }
 function vLeaders(){
-  var h='<div class="card"><button class="btn-soft" onclick="goHome()">← 첫 화면</button><h2 style="margin-top:10px">🎤 찬양 인도자</h2><div class="big">본인 사진과 이름을 눌러 주세요.</div></div>';
-  if(state.leaders.length){
-    h+='<div class="leader-grid">'+state.leaders.map(function(l){
-      return '<div class="leader-card" onclick="selLeader=\''+l.id+'\';go(\'leaderPw\')">'
-        +(l.img?'<img src="'+l.img+'" alt="">':'<div class="no-photo">🎤</div>')
-        +'<div class="name">'+esc(l.name)+'</div></div>';
-    }).join("")+'</div><div style="height:12px"></div>';
-  }else h+='<div class="card"><div class="empty">아직 인도자가 없어요.<br>아래에서 먼저 추가해 주세요.</div></div>';
-  h+='<div class="card"><h2>➕ 인도자 추가</h2>'
-    +'<label>사진</label><input type="file" accept="image/*" onchange="pickLeaderPhoto(this)">'
-    +(pendingLeaderImg?'<div style="text-align:center"><img src="'+pendingLeaderImg+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #cfe0ba"></div>':"")
-    +'<label>이름</label><input id="newLeaderName" placeholder="예: 김병구 목사님">'
-    +'<button class="btn-gold" style="width:100%" onclick="addLeader()">💾 저장하기</button></div>';
-  return h;
+  ensureLeaders();
+  var h='<div class="leader-screen"><div class="leader-head"><button class="btn-soft" onclick="goHome()">← 첫 화면</button><div><h2 class="outline-text">🎤 찬양 인도자 입장</h2><div class="sub">본인 캐릭터를 눌러 주세요.</div></div></div>';
+  h+=LEADER_GROUPS.map(function(g){
+    return '<div class="leader-group"><span class="glabel outline-text">['+g.label+']</span><div class="leader-row">'
+      +g.ids.map(function(id){
+        var p=LEADER_PEOPLE.find(function(x){return x.id===id});
+        return '<div class="person" onclick="selLeader=\''+p.id+'\';go(\'leaderPw\')"><img src="'+p.img+'" alt=""><div class="pname outline-text">'+p.name+'<span class="pbadge">'+p.badge+'</span></div></div>';
+      }).join("")
+      +'</div></div>';
+  }).join("");
+  return h+'</div>';
 }
 function pickLeaderPhoto(input){
   if(!input.files||!input.files[0])return;
@@ -301,8 +349,8 @@ function vLeaderPw(){
   var l=leader(selLeader);if(!l){return vLeaders()}
   var isNew=!l.pwHash;
   return '<div class="card" style="text-align:center"><button class="btn-soft" onclick="go(\'leaders\')" style="float:left">← 인도자 목록</button><div style="clear:both"></div>'
-    +(l.img?'<img src="'+l.img+'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #cfe0ba">':'<div style="font-size:70px">🎤</div>')
-    +'<h2>'+esc(l.name)+'</h2>'
+    +(l.img?'<img class="pw-photo" src="'+l.img+'">':'<div style="font-size:70px">🎤</div>')
+    +'<h2 class="outline-text">'+esc(l.name)+(l.badge?' <span class="pbadge" style="display:inline-block;background:#f2c14e;color:#5a4300;border:2px solid #10240f;border-radius:999px;padding:0 12px;font-size:19px;vertical-align:3px">'+esc(l.badge)+'</span>':'')+'</h2>'
     +'<div class="big">'+(isNew?"처음 오셨네요. 사용할 비밀번호를 정해 주세요.":"비밀번호를 입력해 주세요.")+'</div>'
     +'<label style="display:block;text-align:left;margin-top:10px">비밀번호</label>'
     +'<input type="password" id="leaderPwInput" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호">'
@@ -327,7 +375,7 @@ function submitLeaderPw(){
 function enterLeader(l){role="leader";currentLeader=l.id;go("leaderHome");toast("🎤 "+l.name+"님, 환영해요")}
 function vLeaderHome(){
   var l=leader(currentLeader);
-  return '<div class="card"><h2>🎤 '+(l?esc(l.name):"인도자")+'님</h2><div class="big">무엇을 하시겠어요?</div></div>'
+  return '<div class="card"><h2>🎤 '+(l?esc(l.name)+(l.badge?' '+esc(l.badge):'') :"인도자")+'님</h2><div class="big">무엇을 하시겠어요?</div></div>'
     +'<button class="work-btn btn-green" onclick="go(\'songs\')">🎼 악보 올리기</button>'
     +'<button class="work-btn btn-soft" onclick="selSong=null;go(\'songs\')">✏️ 악보 수정하기</button>'
     +'<button class="work-btn btn-gold" onclick="go(\'form\')">🧩 송폼 만들기</button>'
@@ -529,6 +577,7 @@ function drawWorship(){
 function worshipMove(d){var c=conti();worshipIdx=Math.max(0,Math.min(c.items.length-1,worshipIdx+d));drawWorship()}
 function closeWorship(){document.getElementById("worship").classList.remove("open")}
 
+ensureLeaders();
 render();
 fbLoad();
 </script>
