@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-10">
+<meta name="app-version" content="2026-12-23-11">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-10">
-<link rel="icon" href="icon-192.png?v=2026-12-23-10" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-10" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-10">
+<link rel="manifest" href="manifest.json?v=2026-12-23-11">
+<link rel="icon" href="icon-192.png?v=2026-12-23-11" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-11" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-11">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -100,16 +100,17 @@ body.leader-mode header{display:none}
 .leader-head h2{font-family:'Jua',sans-serif;font-size:clamp(21px,6vw,27px);line-height:1.15;margin:0;color:#1e5c2a;white-space:nowrap}
 .leader-head .sub{font-size:15px;line-height:1.2;color:#4a6b4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leader-head button{flex:none;white-space:nowrap;font-size:17px;padding:8px 12px;border:1.5px solid #b9d2a8;box-shadow:none}
-.leader-group{position:relative;flex:1 1 0;min-height:0;background:rgba(255,253,246,.95);border:1.5px solid #b9d2a8;border-radius:18px;padding:14px 8px 7px;box-shadow:0 3px 10px rgba(90,120,80,.12);display:flex;flex-direction:column}
+.leader-group{position:relative;flex:1 1 0;min-height:0;background:rgba(255,253,246,.95);border:1.5px solid #b9d2a8;border-radius:18px;padding:12px 6px 4px;box-shadow:0 3px 10px rgba(90,120,80,.12);display:flex;flex-direction:column}
 .leader-group .glabel{position:absolute;top:-11px;left:14px;z-index:2;font-family:'Jua',sans-serif;font-size:16px;line-height:1.3;color:#fff;background:linear-gradient(180deg,#6fae62,#3d7a3c);border:1.5px solid #7fae72;border-radius:999px;padding:0 12px}
 .leader-row{flex:1;min-height:0;display:flex;gap:8px;justify-content:center;align-items:stretch}
-.person{position:relative;flex:1 1 0;max-width:118px;min-width:0;min-height:0;background:#f2f6e6;border:1.5px solid #c4d9b2;border-radius:16px;padding:4px 2px 5px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:box-shadow .18s ease}
-.person:hover,.person:active{box-shadow:0 0 0 2px #cdeabd,0 0 14px rgba(80,200,120,.55)}
-.person img{width:clamp(34px,6dvh,52px);height:clamp(34px,6dvh,52px);flex:none;border-radius:50%;object-fit:cover;border:2px solid #b9d2a8;display:block;margin:0 auto 2px;background:#fff}
-.person .pname{font-family:'Jua',sans-serif;font-size:clamp(16px,2.5dvh,19px);line-height:1.15;color:#1e5c2a;white-space:nowrap}
-.person .pbadge{position:absolute;top:4px;right:4px;background:#f2c14e;color:#5a4300;border:1px solid #d9a92e;border-radius:999px;padding:0 6px;font-family:'Jua',sans-serif;font-size:12px;line-height:1.35}
+.person{position:relative;flex:1 1 0;max-width:118px;min-width:0;min-height:0;background:transparent;border:0;padding:0 2px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.person:hover .pphoto,.person:active .pphoto{box-shadow:0 0 0 3px #cdeabd,0 0 16px rgba(80,200,120,.6)}
+.person .pphoto{position:relative;width:min(clamp(50px,7.8dvh,72px),19vw);aspect-ratio:1;flex:none;border-radius:50%;transition:box-shadow .18s ease}
+.person img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #cfe0ba;display:block;background:#fff}
+.person .pname{font-family:'Jua',sans-serif;font-size:clamp(16px,2.5dvh,19px);line-height:1.15;color:#1e5c2a;white-space:nowrap;margin-top:3px}
+.person .pbadge{position:absolute;right:-3px;bottom:-3px;min-width:27px;height:27px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:#1e5c2a;color:#fff;border:2.5px solid #fff;border-radius:999px;box-shadow:0 2px 6px rgba(30,80,40,.35);font-family:'Jua',sans-serif;font-size:14px;line-height:1}
 .pw-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid #b9d2a8}
-@media (max-height:720px){.person img{width:32px;height:32px}.person .pname{font-size:16px}.leader-head h2{font-size:22px}.leader-head .sub{font-size:14px}}
+@media (max-height:720px){.person .pphoto{width:min(44px,19vw)}.person .pbadge{min-width:23px;height:23px;font-size:12px}.person .pname{font-size:16px}.leader-head h2{font-size:22px}.leader-head .sub{font-size:14px}}
 
 </style>
 </head>
@@ -161,14 +162,14 @@ var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
 function leader(id){return (state.leaders||[]).find(function(l){return l.id===id})}
 var LEADER_PEOPLE=[
- {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-10"},
- {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-10"},
- {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-10"},
- {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-10"},
- {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-10"},
- {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-10"},
- {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-10"},
- {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-10"}
+ {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-11"},
+ {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-11"},
+ {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-11"},
+ {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-11"},
+ {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-11"},
+ {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-11"},
+ {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-11"},
+ {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-11"}
 ];
 var LEADER_GROUPS=[
  {label:"단장",ids:["kim-byeonggu"]},
@@ -267,7 +268,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-10" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-11" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -294,9 +295,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-10" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-11" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-10" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-11" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -317,12 +318,12 @@ function vMember(){
 }
 function vLeaders(){
   ensureLeaders();
-  var h='<div class="leader-screen"><div class="leader-head"><button class="btn-soft" onclick="goHome()">← 첫 화면</button><div><h2 class="outline-text">🎤 찬양 인도자 입장</h2><div class="sub">본인 캐릭터를 눌러 주세요.</div></div></div>';
+  var h='<div class="leader-screen"><div class="leader-head"><button class="btn-soft" onclick="goHome()">첫 화면</button><div><h2 class="outline-text">🎤 찬양 인도자 입장</h2><div class="sub">본인 캐릭터를 눌러 주세요.</div></div></div>';
   h+=LEADER_GROUPS.map(function(g){
     return '<div class="leader-group"><span class="glabel outline-text">['+g.label+']</span><div class="leader-row">'
       +g.ids.map(function(id){
         var p=LEADER_PEOPLE.find(function(x){return x.id===id});
-        return '<div class="person" onclick="selLeader=\''+p.id+'\';go(\'leaderPw\')"><img src="'+p.img+'" alt=""><div class="pname outline-text">'+p.name+'<span class="pbadge">'+p.badge+'</span></div></div>';
+        return '<div class="person" onclick="selLeader=\''+p.id+'\';go(\'leaderPw\')"><div class="pphoto"><img src="'+p.img+'" alt=""><span class="pbadge">'+p.badge+'</span></div><div class="pname outline-text">'+p.name+'</div></div>';
       }).join("")
       +'</div></div>';
   }).join("");
