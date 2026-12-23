@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-40">
+<meta name="app-version" content="2026-12-23-41">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -225,10 +225,10 @@ main.form-main{overflow:hidden;padding:2px}
 .form-strip.small{font-size:clamp(21px,3dvh,26px)}
 /* 송폼 편집 위 박스: 직접 타이핑 입력칸, 가운데 정렬·회색 안내 글씨 */
 .form-strip-wrap{flex:none;position:relative}
-input.form-strip-input{width:100%;max-height:16dvh;margin:0;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:9px 90px;font-weight:900;line-height:1.25;text-align:center;color:#23452c;box-shadow:0 4px 12px rgba(90,120,80,.12)}
+input.form-strip-input{width:100%;max-height:16dvh;margin:0;background:#fff;border:2px solid #cfe0ba;border-radius:18px;padding:9px 52px;font-weight:900;line-height:1.25;text-align:center;color:#23452c;box-shadow:0 4px 12px rgba(90,120,80,.12)}
 .form-strip-wrap.no-ctl input.form-strip-input{padding:9px 12px}
-.form-font-ctl{position:absolute;right:2px;top:50%;transform:translateY(-50%);display:flex;gap:4px;z-index:2}
-.form-font-ctl button{width:40px;height:40px;border-radius:50%;border:2px solid #b9d2a8;background:#e8f0dc;color:#2c5a38;font-size:24px;font-weight:900;line-height:1;padding:0;box-shadow:none}
+.form-font-ctl{position:absolute;right:2px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:2}
+.form-font-ctl button{width:44px;height:26px;border-radius:999px;border:2px solid #b9d2a8;background:#e8f0dc;color:#2c5a38;font-size:20px;font-weight:900;line-height:1;padding:0;box-shadow:none}
 .form-font-ctl button:active{transform:none}
 .form-font-ctl button:disabled{opacity:.35}
 input.form-strip-input::placeholder{color:#9aa39b;font-weight:700;text-align:center;opacity:1}
@@ -244,7 +244,7 @@ input.form-strip-input:disabled{color:#23452c;-webkit-text-fill-color:#23452c;op
 .form-photo{flex:1 1 0;min-height:0;position:relative;background:#fff;border:2px solid #cfe0ba;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .form-photo{container-type:inline-size}
 /* 악보 제목 아래 송폼: 박스·테두리·배경 없이 글자만, 터치 통과 */
-.score-form{position:absolute;left:2%;top:7.4%;width:96%;transform:translateY(-50%);transform-origin:50% 50%;z-index:3;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font-weight:900;line-height:1.15;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.85)}
+.score-form{position:absolute;left:2%;top:9.8%;width:96%;transform:translateY(-50%);transform-origin:50% 50%;z-index:3;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font-weight:900;line-height:1.15;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.85)}
 .zoom-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}.form-photo img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .form-photo .noimg{font-size:21px;color:#4f6b47;text-align:center;padding:20px}
 .form-ver{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:92%;z-index:5}
