@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-26">
+<meta name="app-version" content="2026-12-23-27">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
 <link rel="manifest" href="manifest.json?v=2026-12-23-22">
@@ -203,6 +203,7 @@ nav button:active,nav button:focus-visible{animation:none}
 @media (max-height:720px){.lh-screen{gap:7px}.lh-top{flex:none;padding:8px 13px 4px}.lh-cross{width:34px;height:34px;font-size:21px}.lh-church{font-size:18px}.lh-title{font-size:36px}.lh-title br{display:none}.lh-profile{padding:7px 13px}.lh-avatar{width:46px;height:46px;font-size:25px}.lh-profile .name{font-size:26px}.lh-profile .hello{font-size:16px}.lh-done{font-size:14px;padding:7px 10px}.lh-grid{flex:1 1 0;gap:8px}.lh-btn{padding:8px 30px 8px 11px;border-radius:20px;gap:4px}.lh-btn .ico{width:42px;height:42px;font-size:24px;border-radius:14px}.lh-btn .t{font-size:22px}.lh-btn .t br{display:none}.lh-btn .d{font-size:15px}.lh-strip{padding:6px 13px;font-size:15px}}
 
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
+.ocr-msg{margin:8px 0;padding:10px 12px;border-radius:14px;background:#eef6e6;border:2px solid #cfe0ba;color:#2f5b38;font-size:16px;line-height:1.45;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -248,6 +249,7 @@ var LS_KEY="agborang-narang-v1";
 var state={songs:[],contis:[],leaders:[]};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.songs))state=p;}}catch(e){}
 var view="home", selSong=null, selConti=null, worshipIdx=0, pendingImg="";
+var draftTitle="", draftKey="G", draftVerKey="G", ocrMsg="", ocrBusy=false;
 if(!Array.isArray(state.leaders))state.leaders=[];
 var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
@@ -338,14 +340,71 @@ function shrinkImage(file,cb){
   img.onerror=function(){URL.revokeObjectURL(url);toast("사진을 읽지 못했어요")};
   img.src=url;
 }
+function normalizeKey(raw){
+  if(!raw)return "";
+  var k=String(raw).replace(/♯/g,"#").replace(/♭/g,"b").replace(/\s+/g,"").trim();
+  var m=k.match(/^([A-Ga-g])([#b]?)(m|min|minor)?$/);
+  if(!m)return "";
+  k=m[1].toUpperCase()+m[2];
+  var map={"D#":"Eb","G#":"Ab","A#":"Bb","E#":"F","B#":"C","Fb":"E","Cb":"B"};
+  if(map[k])k=map[k];
+  return KEYS.indexOf(k)>=0?k:"";
+}
+function extractKey(text,lines){
+  var t=String(text||"").replace(/♯/g,"#").replace(/♭/g,"b");
+  var pats=[
+    /Key\s*of\s*[:\-]?\s*([A-G][#b]?m?)/i,
+    /Key\s*[:\-=]\s*([A-G][#b]?m?)/i,
+    /\(\s*([A-G][#b]?m?)\s*key\s*\)/i,
+    /([A-G][#b]?m?)\s*(?:Major|minor|maj|min)\b/i,
+    /(?:키|조성|원키)\s*[:\-=]?\s*([A-G][#b]?m?)/,
+    /([A-G][#b]?)\s*키\b/
+  ];
+  for(var i=0;i<pats.length;i++){var m=t.match(pats[i]);if(m){var k=normalizeKey(m[1]);if(k)return k}}
+  /* 악보 맨 위쪽에 키만 따로 적힌 경우 (예: "Bb", "(G)") */
+  for(var j=0;j<Math.min(lines.length,6);j++){
+    var line=lines[j].text.replace(/♯/g,"#").replace(/♭/g,"b").trim();
+    var mm=line.match(/^[\(\[]?\s*([A-G][#b]?m?)\s*[\)\]]?$/);
+    if(mm){var kk=normalizeKey(mm[1]);if(kk)return kk}
+  }
+  return "";
+}
+function extractTitle(lines){
+  var best="",bestScore=-1e9;
+  lines.slice(0,10).forEach(function(ln,idx){
+    var line=ln.text.replace(/\s+/g," ").trim()
+      .replace(/^[^0-9A-Za-z가-힣]+/,"").replace(/[^0-9A-Za-z가-힣\)\]]+$/,"")
+      .replace(/[\(\[]\s*[A-G][#b]?m?\s*(?:key|키)?\s*[\)\]]/gi,"")
+      .replace(/\bKey\s*(?:of)?\s*[:\-]?\s*[A-G][#b]?m?\b/gi,"").trim();
+    if(line.length<2||line.length>60)return;
+    if(/작사|작곡|편곡|번역|BPM|Tempo|Capo|Verse|Chorus|Pre-?Chorus|Bridge|Intro|Outro|후렴|간주|반복/i.test(line))return;
+    var kor=(line.match(/[가-힣]/g)||[]).length;
+    var eng=(line.match(/[A-Za-z]/g)||[]).length;
+    var dig=(line.match(/[0-9]/g)||[]).length;
+    if(kor<2&&eng<4)return;
+    if(dig>kor+eng)return;
+    /* 한글 제목 우선 + 위쪽 줄 우선 + 글자 높이(큰 제목) 우선 */
+    var score=kor*4+Math.min(eng,20)+Math.min(line.length,34)-idx*7-dig*3+(ln.height?Math.min(ln.height,80)*0.9:0)-(ln.y?Math.min(ln.y,600)/25:0);
+    if(score>bestScore){bestScore=score;best=line}
+  });
+  return best;
+}
 function ocrImage(dataUrl,cb){
-  toast("악보 글자를 읽는 중이에요…");
   function run(){
     window.Tesseract.recognize(dataUrl,"kor+eng").then(function(res){
-      var text=(res.data&&res.data.text)||"";
-      var lines=text.split("\n").map(function(s){return s.trim()}).filter(function(s){return s.length>1});
-      var keyMatch=text.match(/Key\s*[:\-]?\s*([A-G][#b]?m?)/i);
-      cb(lines[0]||"",keyMatch?keyMatch[1]:"");
+      var data=res.data||{}, text=data.text||"";
+      var lines=[];
+      if(Array.isArray(data.lines)&&data.lines.length){
+        lines=data.lines.map(function(l){
+          var b=l.bbox||{};
+          return {text:String(l.text||"").trim(),height:(b.y1!=null&&b.y0!=null)?(b.y1-b.y0):0,y:b.y0||0};
+        }).filter(function(l){return l.text.length>1});
+      }
+      if(!lines.length){
+        lines=text.split("\n").map(function(x){return {text:x.trim(),height:0,y:0}})
+          .filter(function(l){return l.text.length>1});
+      }
+      cb(extractTitle(lines),extractKey(text,lines));
     }).catch(function(){cb("","")});
   }
   if(window.Tesseract){run();return}
@@ -354,7 +413,10 @@ function ocrImage(dataUrl,cb){
   s.onload=run;s.onerror=function(){cb("","")};
   document.head.appendChild(s);
 }
-
+function setSelectKey(id,key){
+  var sel=document.getElementById(id);if(!sel||!key)return;
+  for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===key)sel.selectedIndex=i;
+}
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
@@ -487,9 +549,9 @@ function vLeaderHome(){
 function vSongs(){
   var h=canEdit()?'<div class="card"><h2>🎼 새 악보 올리기</h2>'
     +'<label>악보 사진</label><input type="file" accept="image/*" onchange="pickScore(this)">'
-    +(pendingImg?'<img class="score" src="'+pendingImg+'"><div class="row" style="margin:8px 0"><button class="btn-soft" onclick="autoRead()">🔎 제목·키 자동 읽기</button></div>':"")
-    +'<label>곡 제목</label><input id="newTitle" placeholder="예: 주님 한 분만으로">'
-    +'<label>키</label><select id="newKey">'+keyOptions("G")+'</select>'
+    +(pendingImg?'<img class="score" src="'+pendingImg+'">'+(ocrMsg?'<div class="ocr-msg">'+esc(ocrMsg)+'</div>':"")+'<div class="row" style="margin:8px 0"><button class="btn-soft" onclick="autoRead()">🔎 제목·키 다시 읽기</button></div>':"")
+    +'<label>곡 제목</label><input id="newTitle" value="'+esc(draftTitle)+'" placeholder="예: 주님 한 분만으로" oninput="draftTitle=this.value">'
+    +'<label>키</label><select id="newKey" onchange="draftKey=this.value">'+keyOptions(draftKey)+'</select>'
     +'<button class="btn-gold" style="width:100%" onclick="addSong()">💾 저장하기</button></div>':'<div class="card"><h2>🎼 악보 보기</h2><div class="big">팀원은 악보를 볼 수 있어요.</div></div>';
   h+='<div class="card"><h2>🎼 악보함 ('+state.songs.length+'곡)</h2>';
   if(!state.songs.length)h+='<div class="empty">아직 악보가 없어요 🎵</div>';
@@ -501,14 +563,27 @@ function vSongs(){
 }
 function pickScore(input){
   if(!input.files||!input.files[0])return;
-  shrinkImage(input.files[0],function(d){pendingImg=d;render()});
+  shrinkImage(input.files[0],function(d){
+    pendingImg=d;ocrMsg="🔎 악보에서 제목과 키를 자동으로 읽는 중이에요…";render();
+    autoRead();
+  });
 }
 function autoRead(){
-  if(!pendingImg)return;
+  if(!pendingImg||ocrBusy)return;
+  ocrBusy=true;ocrMsg="🔎 악보에서 제목과 키를 자동으로 읽는 중이에요…";
+  var box=document.querySelector(".ocr-msg");if(box)box.textContent=ocrMsg;
   ocrImage(pendingImg,function(title,key){
-    if(title)document.getElementById("newTitle").value=title;
-    if(key){var sel=document.getElementById("newKey");for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===key)sel.selectedIndex=i;}
-    toast(title||key?"읽었어요. 맞는지 확인해 주세요":"잘 읽지 못했어요. 직접 입력해 주세요");
+    ocrBusy=false;
+    if(title)draftTitle=title;
+    if(key)draftKey=key;
+    var ti=document.getElementById("newTitle");
+    if(ti&&title)ti.value=title;
+    setSelectKey("newKey",key);
+    ocrMsg=(title||key)
+      ?"✅ 자동으로 읽었어요"+(title?" · 제목 「"+title+"」":"")+(key?" · "+key+" 키":"")+" — 다르면 아래에서 고쳐 주세요."
+      :"⚠️ 제목·키를 잘 읽지 못했어요. 아래에 직접 입력해 주세요.";
+    var b=document.querySelector(".ocr-msg");if(b)b.textContent=ocrMsg;else render();
+    toast(title||key?"제목·키를 읽었어요. 확인해 주세요":"잘 읽지 못했어요. 직접 입력해 주세요");
   });
 }
 function addSong(){
@@ -516,7 +591,7 @@ function addSong(){
   if(!title){toast("곡 제목을 입력해 주세요");return}
   var key=document.getElementById("newKey").value;
   state.songs.unshift({id:uid(),title:title,versions:[{id:uid(),key:key,img:pendingImg}],form:[]});
-  pendingImg="";save();render();toast("💾 악보를 저장했어요");
+  pendingImg="";draftTitle="";draftKey="G";ocrMsg="";save();render();toast("💾 악보를 저장했어요");
 }
 function vSongDetail(){
   var s=song(selSong);if(!s){selSong=null;return vSongs()}
@@ -531,8 +606,8 @@ function vSongDetail(){
         +(canEdit()?'<button class="btn-red" onclick="delVersion(\''+v.id+'\')">이 키 삭제</button>':"")+'</div>';
     }).join("")
     +(canEdit()?'<label>새 키 악보 사진</label><input type="file" accept="image/*" onchange="pickVersion(this)">'
-    +(pendingImg?'<img class="score" src="'+pendingImg+'">':"")
-    +'<label>키</label><select id="verKey">'+keyOptions("G")+'</select>'
+    +(pendingImg?'<img class="score" src="'+pendingImg+'">'+(ocrMsg?'<div class="ocr-msg">'+esc(ocrMsg)+'</div>':""):"")
+    +'<label>키</label><select id="verKey" onchange="draftVerKey=this.value">'+keyOptions(draftVerKey)+'</select>'
     +'<button class="btn-purple" style="width:100%" onclick="addVersion()">➕ 키 악보 저장하기</button>':"")+'</div>';
   h+='<div class="card"><h2>🧩 송폼</h2>'+formHtml(s)
     +(canEdit()?'<button class="btn-soft" style="width:100%" onclick="go(\'form\')">🧩 송폼 만들러 가기</button>':"")+'</div>';
@@ -544,10 +619,24 @@ function formHtml(s){
 }
 function saveTitle(){var s=song(selSong);s.title=document.getElementById("editTitle").value.trim()||s.title;save();render();toast("💾 저장했어요")}
 function delSong(){if(!confirm("이 곡을 삭제할까요?"))return;state.songs=state.songs.filter(function(s){return s.id!==selSong});selSong=null;save();render();toast("삭제했어요")}
-function pickVersion(input){if(!input.files||!input.files[0])return;shrinkImage(input.files[0],function(d){pendingImg=d;render()})}
+function pickVersion(input){
+  if(!input.files||!input.files[0])return;
+  shrinkImage(input.files[0],function(d){
+    pendingImg=d;ocrMsg="🔎 악보에서 키를 자동으로 읽는 중이에요…";render();
+    if(ocrBusy)return;ocrBusy=true;
+    ocrImage(pendingImg,function(title,key){
+      ocrBusy=false;
+      if(key)draftVerKey=key;
+      setSelectKey("verKey",key);
+      ocrMsg=key?"✅ 자동으로 읽었어요 · "+key+" 키 — 다르면 아래에서 고쳐 주세요."
+                :"⚠️ 키를 잘 읽지 못했어요. 아래에서 직접 골라 주세요.";
+      var b=document.querySelector(".ocr-msg");if(b)b.textContent=ocrMsg;else render();
+    });
+  });
+}
 function addVersion(){
   var s=song(selSong),key=document.getElementById("verKey").value;
-  s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
+  s.versions.push({id:uid(),key:key,img:pendingImg});pendingImg="";ocrMsg="";save();render();toast("💾 "+key+" 키 악보를 저장했어요");
 }
 function delVersion(vid){var s=song(selSong);s.versions=s.versions.filter(function(v){return v.id!==vid});save();render()}
 function vForm(){
