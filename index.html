@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-23-19">
+<meta name="app-version" content="2026-12-23-20">
 <meta name="theme-color" content="#6f9a72">
 <title>악보랑 나랑</title>
-<link rel="manifest" href="manifest.json?v=2026-12-23-19">
-<link rel="icon" href="icon-192.png?v=2026-12-23-19" type="image/png" sizes="192x192">
-<link rel="icon" href="icon-512.png?v=2026-12-23-19" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-19">
+<link rel="manifest" href="manifest.json?v=2026-12-23-20">
+<link rel="icon" href="icon-192.png?v=2026-12-23-20" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png?v=2026-12-23-20" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-23-20">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -125,8 +125,20 @@ body.leader-mode header{display:none}
 .person .pbadge{background:none;color:inherit;border:0;border-radius:0;box-shadow:none;padding:0;font:inherit;line-height:inherit}
 .leader-group.single .person{border-radius:999px;max-height:84px}
 .leader-group.single .person .pname{font-size:clamp(26px,7vw,32px)}
-.pw-photo-wrap{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #a9c98f;background:#fff}
-.pw-photo{position:absolute;left:50%;top:50%;width:118%;height:118%;max-width:none;transform:translate(-50%,-50%);object-fit:cover;display:block}
+/* 비밀번호 화면: 안쪽·바깥쪽 원은 같은 중심(동심원), 입력창까지 한 화면 */
+body.pw-mode header{display:none}
+main.pw-main{overflow:hidden;padding:2px}
+.pw-card{height:100%;min-height:0;margin:0;padding:10px 14px 12px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:center}
+.pw-back{align-self:flex-start;flex:none;font-size:19px;padding:8px 16px;border-radius:999px}
+.pw-photo-wrap{position:relative;flex:none;width:min(126px,17dvh);height:min(126px,17dvh);min-width:92px;min-height:92px;margin:4px auto 2px;border-radius:50%;border:4px solid #a9c98f;background:#fff;box-shadow:0 5px 14px rgba(90,120,80,.20)}
+.pw-photo-inner{position:absolute;inset:5px;border-radius:50%;overflow:hidden;border:2px solid #d7e5c4;background:#eef3df}
+.pw-photo{position:absolute;left:50%;top:50%;width:158%;height:158%;max-width:none;transform:translate(-50%,-47%);object-fit:cover;display:block}
+.pw-name{flex:none;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(26px,7vw,32px);line-height:1.25;margin:2px 0 0;color:#2c5a38;white-space:nowrap}
+.pw-guide{flex:none;font-size:clamp(19px,5.2vw,22px);line-height:1.35;margin:2px 0 4px;color:#2f4a33}
+.pw-card label{flex:none;text-align:left;font-size:20px;line-height:1.3;margin-top:5px}
+.pw-card input{flex:none;font-size:21px;padding:9px 12px;margin:3px 0 4px;border-radius:15px}
+.pw-submit{flex:none;width:100%;font-size:24px;padding:11px 14px;margin-top:7px}
+@media (max-height:720px){.pw-card{padding:8px 12px 10px}.pw-back{font-size:18px;padding:6px 14px}.pw-photo-wrap{width:min(104px,16dvh);height:min(104px,16dvh);min-width:88px;min-height:88px}.pw-name{font-size:26px}.pw-guide{font-size:19px}.pw-card label{font-size:19px;margin-top:3px}.pw-card input{font-size:20px;padding:8px 11px}.pw-submit{font-size:22px;padding:10px 12px;margin-top:5px}}
 @media (max-height:720px){.leader-screen{gap:7px}.leader-head{padding:8px 10px 6px}.leader-head h2{font-size:25px}.leader-head h2 .music{width:32px;height:32px;font-size:19px}.leader-head .sub{font-size:16px}.leader-row{padding:7px;gap:5px}.person{border-radius:19px}.person .pname{font-size:16px}.leader-group.single .person .pname{font-size:25px}.leader-group .gname{font-size:18px}.leader-group .gicon{font-size:20px}}
 </style>
 </head>
@@ -178,14 +190,14 @@ var role="member", currentLeader=null, selLeader=null, pendingLeaderImg="";
 function canEdit(){return role==="leader"}
 function leader(id){return (state.leaders||[]).find(function(l){return l.id===id})}
 var LEADER_PEOPLE=[
- {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-19"},
- {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-19"},
- {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-19"},
- {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-19"},
- {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-19"},
- {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-19"},
- {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-19"},
- {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-19"}
+ {id:"kim-byeonggu",name:"김병구",badge:"P",img:"leader-kim-byeonggu.jpg?v=2026-12-23-20"},
+ {id:"han-gyeonga",name:"한경아",badge:"D",img:"leader-han-gyeonga.jpg?v=2026-12-23-20"},
+ {id:"song-sugyeong",name:"송수경",badge:"E",img:"leader-song-sugyeong.jpg?v=2026-12-23-20"},
+ {id:"sin-sangmi",name:"신상미",badge:"SD",img:"leader-sin-sangmi.jpg?v=2026-12-23-20"},
+ {id:"bak-inchan",name:"박인찬",badge:"P",img:"leader-bak-inchan.jpg?v=2026-12-23-20"},
+ {id:"kim-jinho",name:"김진호",badge:"D",img:"leader-kim-jinho.jpg?v=2026-12-23-20"},
+ {id:"choe-eundeok",name:"최은덕",badge:"D",img:"leader-choe-eundeok.jpg?v=2026-12-23-20"},
+ {id:"kim-seungmi",name:"김승미",badge:"D",img:"leader-kim-seungmi.jpg?v=2026-12-23-20"}
 ];
 var LEADER_GROUPS=[
  {label:"주일 오전",en:"SUNDAY AM",icon:"☀",ids:["kim-byeonggu"]},
@@ -283,7 +295,7 @@ function ocrImage(dataUrl,cb){
 var NAV=[["home","nav3d-home.jpg","홈"],["songs","nav3d-songs.jpg","악보함"],["form","nav3d-form.jpg","송폼"],["conti","nav3d-conti.jpg","콘티"],["records","nav3d-records.jpg","기록"]];
 function renderNav(){
   document.getElementById("nav").innerHTML=NAV.map(function(n){
-    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-19" alt="">'+n[2]+'</button>';
+    return '<button class="'+(view===n[0]?"on":"")+'" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-20" alt="">'+n[2]+'</button>';
   }).join("");
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
@@ -296,7 +308,7 @@ function recentUse(songId){
 function render(){
   renderNav();
   var m=document.getElementById("main");
-  m.className=(view==="home")?"home-main":"";document.body.classList.toggle("home-mode",view==="home");document.body.classList.toggle("leader-mode",view==="leaders");
+  m.className=(view==="home")?"home-main":(view==="leaderPw"?"pw-main":"");document.body.classList.toggle("home-mode",view==="home");document.body.classList.toggle("leader-mode",view==="leaders");document.body.classList.toggle("pw-mode",view==="leaderPw");
   if(view==="home")m.innerHTML=vHome();
   else if(view==="leaders")m.innerHTML=vLeaders();
   else if(view==="leaderPw")m.innerHTML=vLeaderPw();
@@ -310,9 +322,9 @@ function render(){
 function vHome(){
   var navLeft=[4.87, 24.26, 43.75, 63.47, 82.77];
   var navHot=NAV.map(function(n,i){
-    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-19" alt=""></button>';
+    return '<button class="hotspot nav-hot" aria-label="'+n[2]+'" style="left:'+navLeft[i]+'%;top:91.09%;width:11.67%;height:5.47%" onclick="'+(n[0]==="home"?"goHome()":"go('"+n[0]+"')")+'"><img src="'+n[1]+'?v=2026-12-23-20" alt=""></button>';
   }).join("");
-  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-19" alt="악보랑 나랑 첫 화면">'
+  return '<div class="home-stage"><img src="home-full.jpg?v=2026-12-23-20" alt="악보랑 나랑 첫 화면">'
     +'<button class="hotspot leader-hot" aria-label="찬양 인도자 입장" style="left:7.08%;top:67.76%;width:85.75%;height:7.67%" onclick="go(\'leaders\')"></button>'
     +'<button class="hotspot member-hot" aria-label="찬양 팀원 입장" style="left:7.08%;top:77.16%;width:85.75%;height:8.02%" onclick="enterMember()"></button>'
     +navHot+'</div>';
@@ -367,14 +379,14 @@ function hashPw(text){
 function vLeaderPw(){
   var l=leader(selLeader);if(!l){return vLeaders()}
   var isNew=!l.pwHash;
-  return '<div class="card" style="text-align:center"><button class="btn-soft" onclick="go(\'leaders\')" style="float:left">인도자 목록</button><div style="clear:both"></div>'
-    +(l.img?'<div class="pw-photo-wrap"><img class="pw-photo" src="'+l.img+'"></div>':'<div style="font-size:70px">🎤</div>')
-    +'<h2 class="outline-text">'+esc(l.name)+(l.badge?' <span class="pbadge">'+esc(l.badge)+'</span>':'')+'</h2>'
-    +'<div class="big">'+(isNew?"처음 오셨네요. 사용할 비밀번호를 정해 주세요.":"비밀번호를 입력해 주세요.")+'</div>'
-    +'<label style="display:block;text-align:left;margin-top:10px">비밀번호</label>'
+  return '<div class="card pw-card"><button class="btn-soft pw-back" onclick="go(\'leaders\')">인도자 목록</button>'
+    +(l.img?'<div class="pw-photo-wrap"><div class="pw-photo-inner"><img class="pw-photo" src="'+l.img+'" alt=""></div></div>':'<div style="font-size:64px;line-height:1.2">🎤</div>')
+    +'<h2 class="pw-name">'+esc(l.name)+(l.badge?' '+esc(l.badge):'')+'</h2>'
+    +'<div class="pw-guide">'+(isNew?"처음 오셨네요. 사용할 비밀번호를 정해 주세요.":"비밀번호를 입력해 주세요.")+'</div>'
+    +'<label for="leaderPwInput">비밀번호</label>'
     +'<input type="password" id="leaderPwInput" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호">'
-    +(isNew?'<label style="display:block;text-align:left">비밀번호 한 번 더</label><input type="password" id="leaderPwInput2" inputmode="numeric" placeholder="비밀번호 확인">':"")
-    +'<button class="btn-green" style="width:100%;font-size:25px" onclick="submitLeaderPw()">'+(isNew?"💾 정하고 들어가기":"🎤 들어가기")+'</button></div>';
+    +(isNew?'<label for="leaderPwInput2">비밀번호 한 번 더</label><input type="password" id="leaderPwInput2" inputmode="numeric" placeholder="비밀번호 확인">':"")
+    +'<button class="btn-green pw-submit" onclick="submitLeaderPw()">'+(isNew?"💾 정하고 들어가기":"🎤 들어가기")+'</button></div>';
 }
 function submitLeaderPw(){
   var l=leader(selLeader);if(!l)return;
